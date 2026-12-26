@@ -72,6 +72,12 @@ Public Box14C_Amount As Currency
 Public Box14D_ID As Long
 Public Box14D_Desc As String
 Public Box14D_Amount As Currency
+
+Public Box14b1 As String
+Public Box14b2 As String
+
+Public OT_Pay As Currency
+
 Public Box15A_State As String
 Public Box15A_StateID As String
 Public Box16A_StateWages As Currency
@@ -227,6 +233,11 @@ Public Function Save(ByVal booAddPut As Byte) As String
     rs!Box14D_ID = nNull(Box14D_ID)
     rs!Box14D_Desc = Box14D_Desc & ""
     rs!Box14D_Amount = nNull(Box14D_Amount)
+    
+    rs!Box14b1 = nNull(Box14b1)
+    rs!Box14b2 = nNull(Box14b2)
+    rs!OT_Pay = nNull(OT_Pay)
+    
     rs!Box15A_State = Box15A_State & ""
     rs!Box15A_StateID = Box15A_StateID & ""
     rs!Box16A_StateWages = nNull(Box16A_StateWages)
@@ -305,6 +316,11 @@ Public Sub Clear()
     Box14D_ID = 0
     Box14D_Desc = ""
     Box14D_Amount = 0
+    
+    Box14b1 = ""
+    Box14b2 = ""
+    OT_Pay = 0
+    
     Box15A_State = ""
     Box15A_StateID = ""
     Box16A_StateWages = 0
@@ -385,6 +401,11 @@ Public Sub AssignFields()
     Box14C_Amount = nNull(rs!Box14C_Amount)
     Box14D_ID = nNull(rs!Box14D_ID)
     Box14D_Desc = TextSet(rs!Box14D_Desc)
+    
+    Box14b1 = nNull(rs!Box14b1)
+    Box14b2 = nNull(rs!Box14b2)
+    OT_Pay = nNull(rs!OT_Pay)
+    
     Box14D_Amount = nNull(rs!Box14D_Amount)
     Box15A_State = TextSet(rs!Box15A_State)
     Box15A_StateID = TextSet(rs!Box15A_StateID)

@@ -800,7 +800,7 @@ Dim rs As New ADODB.Recordset
 Dim rsState As New ADODB.Recordset
 Dim Box As Integer
 Dim BoxTitle As String
-Dim i, j As Integer
+Dim I, J As Integer
 Dim ID, W2Count As Long
 Dim Amt As Currency
 Dim x As String
@@ -819,7 +819,7 @@ Dim TotalFlag As Boolean
 Dim FmtA As String
 Dim VSpace As Long
 Dim CurX, CurY As Long
-Dim Box12String(4), Box14String(4) As String
+Dim Box12String(4), Box14String(4), Box14bString(2) As String
 Dim CPP As Byte
 Dim FinalCity As Boolean
 Dim CityCount As Long
@@ -837,7 +837,7 @@ Private Sub Form_Load()
     If LCase(Mid(PRCompany.Name, 1, 9)) <> "hernandez" Then
         Me.txtHCState.Visible = False
     Else
-        Me.txtHCState.Text = "STATE"
+        Me.txtHCState.text = "STATE"
     End If
  
     HIREBox = 0
@@ -948,11 +948,11 @@ Private Sub CalcTotals()
     W2Count = 0
     Cities = 0      ' number of cities for the company
     
-    For i = 0 To 19
-        For j = 0 To 4
-            W2Total(i, j) = 0
-        Next j
-    Next i
+    For I = 0 To 19
+        For J = 0 To 4
+            W2Total(I, J) = 0
+        Next J
+    Next I
     
     For Box = 1 To 19
         
@@ -1205,71 +1205,71 @@ Private Sub CalcTotals()
     W2Count = W2Count + 1
             
     ' create/update W3 PRGlobal records
-    For i = 1 To 4
+    For I = 1 To 4
         
-        If i = 1 Then j = PREquate.GlobalTypeW3A
-        If i = 2 Then j = PREquate.GlobalTypeW3B
-        If i = 3 Then j = PREquate.GlobalTypeW3C
-        If i = 4 Then j = PREquate.GlobalTypeW3D
+        If I = 1 Then J = PREquate.GlobalTypeW3A
+        If I = 2 Then J = PREquate.GlobalTypeW3B
+        If I = 3 Then J = PREquate.GlobalTypeW3C
+        If I = 4 Then J = PREquate.GlobalTypeW3D
         
-        SQLString = "SELECT * FROM PRGlobal WHERE TypeCode = " & j & " AND " & _
+        SQLString = "SELECT * FROM PRGlobal WHERE TypeCode = " & J & " AND " & _
                     "Year = " & TaxYear & " AND " & _
                     "UserID = " & PRCompany.CompanyID
         If PRGlobal.GetBySQL(SQLString) = False Then
             PRGlobal.Clear
             PRGlobal.Year = TaxYear
             PRGlobal.UserID = PRCompany.CompanyID
-            PRGlobal.TypeCode = j
+            PRGlobal.TypeCode = J
             PRGlobal.Save (Equate.RecAdd)
         End If
     
-        If i = 1 Then
-            For j = 1 To 10
-                rs.Find "W2Box = " & j, 0, adSearchForward, 1
+        If I = 1 Then
+            For J = 1 To 10
+                rs.Find "W2Box = " & J, 0, adSearchForward, 1
                 If rs.EOF Then
-                    MsgBox "W2 Box " & j & " total not found!", vbExclamation
+                    MsgBox "W2 Box " & J & " total not found!", vbExclamation
                     GoBack
                 End If
-                If j = 1 Then PRGlobal.Var1 = rs!Amount
-                If j = 2 Then PRGlobal.Var2 = rs!Amount
-                If j = 3 Then PRGlobal.Var3 = rs!Amount
-                If j = 4 Then PRGlobal.Var4 = rs!Amount
-                If j = 5 Then PRGlobal.Var5 = rs!Amount
-                If j = 6 Then PRGlobal.Var6 = rs!Amount
-                If j = 7 Then PRGlobal.Var7 = rs!Amount
-                If j = 8 Then PRGlobal.Var8 = rs!Amount
-                If j = 9 Then PRGlobal.Var9 = rs!Amount
-                If j = 10 Then PRGlobal.Var10 = rs!Amount
-            Next j
+                If J = 1 Then PRGlobal.Var1 = rs!Amount
+                If J = 2 Then PRGlobal.Var2 = rs!Amount
+                If J = 3 Then PRGlobal.Var3 = rs!Amount
+                If J = 4 Then PRGlobal.Var4 = rs!Amount
+                If J = 5 Then PRGlobal.Var5 = rs!Amount
+                If J = 6 Then PRGlobal.Var6 = rs!Amount
+                If J = 7 Then PRGlobal.Var7 = rs!Amount
+                If J = 8 Then PRGlobal.Var8 = rs!Amount
+                If J = 9 Then PRGlobal.Var9 = rs!Amount
+                If J = 10 Then PRGlobal.Var10 = rs!Amount
+            Next J
         End If
         
-        If i = 2 Then
-            For j = 11 To 20
+        If I = 2 Then
+            For J = 11 To 20
                 
-                If j = 11 Or (j >= 16 And j <= 19) Then
-                    rs.Find "W2Box = " & j, 0, adSearchForward, 1
+                If J = 11 Or (J >= 16 And J <= 19) Then
+                    rs.Find "W2Box = " & J, 0, adSearchForward, 1
                     If rs.EOF Then
-                        MsgBox "W2 Box " & j & " total not found!", vbExclamation
+                        MsgBox "W2 Box " & J & " total not found!", vbExclamation
                         GoBack
                     End If
-                    If j = 11 Then PRGlobal.Var1 = rs!Amount
-                    If j = 12 Then PRGlobal.Var2 = rs!Amount
-                    If j = 13 Then PRGlobal.Var3 = rs!Amount
-                    If j = 14 Then PRGlobal.Var4 = rs!Amount
+                    If J = 11 Then PRGlobal.Var1 = rs!Amount
+                    If J = 12 Then PRGlobal.Var2 = rs!Amount
+                    If J = 13 Then PRGlobal.Var3 = rs!Amount
+                    If J = 14 Then PRGlobal.Var4 = rs!Amount
                 
-                    If j = 16 Then PRGlobal.Var6 = rs!Amount
-                    If j = 17 Then PRGlobal.Var7 = rs!Amount
-                    If j = 18 Then PRGlobal.Var8 = rs!Amount
-                    If j = 19 Then PRGlobal.Var9 = rs!Amount
+                    If J = 16 Then PRGlobal.Var6 = rs!Amount
+                    If J = 17 Then PRGlobal.Var7 = rs!Amount
+                    If J = 18 Then PRGlobal.Var8 = rs!Amount
+                    If J = 19 Then PRGlobal.Var9 = rs!Amount
                 
                 End If
                 
-                If j = 12 Then PRGlobal.Var2 = Box12Total
+                If J = 12 Then PRGlobal.Var2 = Box12Total
                 
                 ' j = 13 3rd party sick pay
                 ' j=14 3rd party sick pay tax wh
                 
-                If j = 15 And PRGlobal.Var5 = "" Then
+                If J = 15 And PRGlobal.Var5 = "" Then
                     If PRState.GetByID(PRCompany.AddrStateID) Then
                         PRGlobal.Var5 = PRState.StateAbbrev
                     Else
@@ -1277,14 +1277,14 @@ Private Sub CalcTotals()
                     End If
                 End If
                 
-                If j = 20 And PRGlobal.Var10 = "" Then
+                If J = 20 And PRGlobal.Var10 = "" Then
                     PRGlobal.Var10 = PRCompany.StateID
                 End If
             
-            Next j
+            Next J
         End If
     
-        If i = 3 Then
+        If I = 3 Then
             
             If PRGlobal.Var1 = "" Then PRGlobal.Var1 = "0"
             PRGlobal.Var2 = W2Count
@@ -1298,13 +1298,13 @@ Private Sub CalcTotals()
             ' var 10 - Other EIN
         End If
     
-        If i = 4 Then
+        If I = 4 Then
             PRGlobal.Var1 = HIREAmt
         End If
     
         PRGlobal.Save (Equate.RecPut)
     
-    Next i
+    Next I
             
     frmProgress.Hide
         
@@ -1334,17 +1334,17 @@ Dim StringFlag As Boolean
     
     StringFlag = False
     InString = Trim(UCase(InString))
-    j = Len(InString)
-    For i = 1 To j
-        If StringFlag = False And Mid(InString, i, 1) = "(" Then
+    J = Len(InString)
+    For I = 1 To J
+        If StringFlag = False And Mid(InString, I, 1) = "(" Then
             StringFlag = True
-            i = i + 1
+            I = I + 1
         End If
-        If StringFlag = True And Mid(InString, i, 1) = ")" Then Exit Function
+        If StringFlag = True And Mid(InString, I, 1) = ")" Then Exit Function
         If StringFlag = True Then
-            InParen = Trim(InParen) & Mid(InString, i, 1)
+            InParen = Trim(InParen) & Mid(InString, I, 1)
         End If
-    Next i
+    Next I
     
 End Function
 
@@ -1404,40 +1404,40 @@ Private Sub PrintLoop()
         BoxA = Format(PRW2.BoxA_SSNumber, "000-00-0000")
         BoxB = PRW2.BoxB_FedID
         
-        For i = 1 To 4
-            BoxC(i) = ""
-            BoxE(i) = ""
-        Next i
+        For I = 1 To 4
+            BoxC(I) = ""
+            BoxE(I) = ""
+        Next I
         
-        j = 0
-        For i = 1 To 4
-            If i = 1 Then x = PRW2.BoxC_ERName
-            If i = 2 Then x = PRW2.BoxC_ERAddr1
-            If i = 3 Then x = PRW2.BoxC_ERAddr2
-            If i = 4 Then x = PRW2.BoxC_ERCity & ", " & PRW2.BoxC_ERState & "  " & PRW2.BoxC_ERZip
+        J = 0
+        For I = 1 To 4
+            If I = 1 Then x = PRW2.BoxC_ERName
+            If I = 2 Then x = PRW2.BoxC_ERAddr1
+            If I = 3 Then x = PRW2.BoxC_ERAddr2
+            If I = 4 Then x = PRW2.BoxC_ERCity & ", " & PRW2.BoxC_ERState & "  " & PRW2.BoxC_ERZip
             If x <> "" Then
-                j = j + 1
-                BoxC(j) = x
+                J = J + 1
+                BoxC(J) = x
             End If
-        Next i
+        Next I
         
-        j = 0
-        For i = 1 To 4
-            If i = 1 Then
+        J = 0
+        For I = 1 To 4
+            If I = 1 Then
                 x = PRW2.BoxE_EEFirstName
                 If PRW2.BoxE_EEMidInit <> "" Then
                     x = x & " " & PRW2.BoxE_EEMidInit
                 End If
                 x = Trim(x) & " " & PRW2.BoxE_EELastName
             End If
-            If i = 2 Then x = PRW2.BoxE_EEAddr1
-            If i = 3 Then x = PRW2.BoxE_EEAddr2
-            If i = 4 Then x = PRW2.BoxE_EECity & ", " & PRW2.BoxE_EEState & "  " & PRW2.BoxE_EEZip
+            If I = 2 Then x = PRW2.BoxE_EEAddr1
+            If I = 3 Then x = PRW2.BoxE_EEAddr2
+            If I = 4 Then x = PRW2.BoxE_EECity & ", " & PRW2.BoxE_EEState & "  " & PRW2.BoxE_EEZip
             If x <> "" Then
-                j = j + 1
-                BoxE(j) = x
+                J = J + 1
+                BoxE(J) = x
             End If
-        Next i
+        Next I
     
         W2BX(1, 0) = PRW2.Box1_Wages
         W2BX(2, 0) = PRW2.Box2_FedTax
@@ -1456,57 +1456,60 @@ Private Sub PrintLoop()
         W2BX(12, 3) = PRW2.Box12C_Amount
         W2BX(12, 4) = PRW2.Box12D_Amount
         
-        For i = 1 To 3
-            If i = 1 Then j = PRW2.Box13_StatEmp
-            If i = 2 Then j = PRW2.Box13_RetirePlan
-            If i = 3 Then j = PRW2.Box13_3rdParty
-            If j = 1 Then
-                Box13(i) = "X"
+        For I = 1 To 3
+            If I = 1 Then J = PRW2.Box13_StatEmp
+            If I = 2 Then J = PRW2.Box13_RetirePlan
+            If I = 3 Then J = PRW2.Box13_3rdParty
+            If J = 1 Then
+                Box13(I) = "X"
             Else
-                Box13(i) = " "
+                Box13(I) = " "
             End If
-        Next i
+        Next I
         
         W2BX(14, 1) = PRW2.Box14A_Amount
         W2BX(14, 2) = PRW2.Box14B_Amount
         W2BX(14, 3) = PRW2.Box14C_Amount
         W2BX(14, 4) = PRW2.Box14D_Amount
     
-        For i = 1 To 4
+        For I = 1 To 4
             
             'clear
-            W2BX(15, i) = ""
-            W2BX(16, i) = 0
-            W2BX(17, i) = 0
-            W2BX(18, i) = 0
-            W2BX(19, i) = 0
-            W2BX(20, i) = ""
+            W2BX(15, I) = ""
+            W2BX(16, I) = 0
+            W2BX(17, I) = 0
+            W2BX(18, I) = 0
+            W2BX(19, I) = 0
+            W2BX(20, I) = ""
         
             ' box 12/14 strings
-            If W2BX(12, i) > 0 Then
-                x = Mid(Box12Code(i), 1, 2)
-                Box12String(i) = x & Space(3 - Len(x)) & _
-                                 PadRight(Format(W2BX(12, i), "#,###,##0.00"), 12)
+            If W2BX(12, I) > 0 Then
+                x = Mid(Box12Code(I), 1, 2)
+                Box12String(I) = x & Space(3 - Len(x)) & _
+                                 PadRight(Format(W2BX(12, I), "#,###,##0.00"), 12)
             Else
-                Box12String(i) = ""
+                Box12String(I) = ""
             End If
         
-            If W2BX(14, i) > 0 Then
-                Box14String(i) = Mid(Box14Code(i), 1, 10) & _
-                                 PadRight(Format(W2BX(14, i), "##,##0.00"), 9)
+            If W2BX(14, I) > 0 Then
+                Box14String(I) = Mid(Box14Code(I), 1, 10) & _
+                                 PadRight(Format(W2BX(14, I), "##,##0.00"), 9)
             
-                x = Trim(Mid(Box14Code(i), 1, 8))
-                Box14String(i) = x & Space(8 - Len(x)) & _
-                                 PadRight(Format(W2BX(14, i), "#####0.00"), 9)
+                x = Trim(Mid(Box14Code(I), 1, 8))
+                Box14String(I) = x & Space(8 - Len(x)) & _
+                                 PadRight(Format(W2BX(14, I), "#####0.00"), 9)
             Else
-                Box14String(i) = ""
+                Box14String(I) = ""
             End If
         
             ' test pattern
             ' Box12String(i) = "X  " & PadRight(Format(i * 100, "#,###,##0.00"), 12)
             ' Box14String(i) = Mid("Box 14-" & i, 1, 10) & PadRight(Format(i * 100, "#,###,##0.00"), 9)
         
-        Next i
+        Next I
+        
+        Box14bString(1) = PRW2.Box14b1
+        Box14bString(2) = PRW2.Box14b2
         
         ' 4 per page - print W2 Top if on new state
         StateFlag = False
@@ -1640,10 +1643,10 @@ Private Sub PrintLoop()
         
             ' one bottom per state
             If frmW2Print.chkDist = 0 Then
-                For i = 16 To 19
-                    W2BX(i, 1) = W2BX(i, 4)
+                For I = 16 To 19
+                    W2BX(I, 1) = W2BX(I, 4)
                     W2BX(16, 4) = 0
-                Next i
+                Next I
                 ' ??? box 15 / 20
                 PrintW2Bottom
             Else
@@ -1669,41 +1672,41 @@ NextPRW2:
     BoxA = ""
     rs.MoveFirst
     Do
-        For i = 1 To 11
-            If rs!W2Box = i Then W2BX(i, 0) = rs!Amount
-        Next i
-        For i = 1 To 4
-            If rs!W2Box = 12 + i / 10 Then W2BX(12, i) = rs!Amount
-            If rs!W2Box = 14 + i / 10 Then W2BX(14, i) = rs!Amount
-        Next i
+        For I = 1 To 11
+            If rs!W2Box = I Then W2BX(I, 0) = rs!Amount
+        Next I
+        For I = 1 To 4
+            If rs!W2Box = 12 + I / 10 Then W2BX(12, I) = rs!Amount
+            If rs!W2Box = 14 + I / 10 Then W2BX(14, I) = rs!Amount
+        Next I
         rs.MoveNext
     Loop Until rs.EOF
     
-    For i = 1 To 4
-        BoxE(i) = ""
+    For I = 1 To 4
+        BoxE(I) = ""
         
         ' box 12/14 strings
-        If W2BX(12, i) > 0 Then
-            x = Mid(Box12Code(i), 1, 2)
-            Box12String(i) = x & Space(3 - Len(x)) & _
-                             PadRight(Format(W2BX(12, i), "#,###,##0.00"), 12)
+        If W2BX(12, I) > 0 Then
+            x = Mid(Box12Code(I), 1, 2)
+            Box12String(I) = x & Space(3 - Len(x)) & _
+                             PadRight(Format(W2BX(12, I), "#,###,##0.00"), 12)
         Else
-            Box12String(i) = ""
+            Box12String(I) = ""
         End If
     
-        If W2BX(14, i) > 0 Then
-            Box14String(i) = Mid(Box14Code(i), 1, 10) & _
-                             PadRight(Format(W2BX(14, i), "##,##0.00"), 9)
+        If W2BX(14, I) > 0 Then
+            Box14String(I) = Mid(Box14Code(I), 1, 10) & _
+                             PadRight(Format(W2BX(14, I), "##,##0.00"), 9)
         
-            x = Trim(Mid(Box14Code(i), 1, 8))
-            Box14String(i) = x & Space(8 - Len(x)) & _
-                             PadRight(Format(W2BX(14, i), "#####0.00"), 9)
+            x = Trim(Mid(Box14Code(I), 1, 8))
+            Box14String(I) = x & Space(8 - Len(x)) & _
+                             PadRight(Format(W2BX(14, I), "#####0.00"), 9)
         
         Else
-            Box14String(i) = ""
+            Box14String(I) = ""
         End If
     
-    Next i
+    Next I
     
     ' -------------------------------------------------
     ' print ER totals - loop each state
@@ -2010,25 +2013,17 @@ Private Sub PrintL2Top()
     FormatPrint
     Ln = Ln + 2
     
-    PrintValue(1) = " ":                        FormatString(1) = "a59"
-    PrintValue(2) = W2BX(11, 0):                FormatString(2) = "d12"
-    PrintValue(3) = " ":                        FormatString(3) = "a4"
-    PrintValue(4) = Box12String(1):             FormatString(4) = "a15"
-    PrintValue(5) = " ":                        FormatString(5) = "~"
+    PrintValue(1) = " ":                        FormatString(1) = "a75"
+    PrintValue(2) = Box12String(1):             FormatString(2) = "a15"
+    PrintValue(3) = " ":                        FormatString(3) = "~"
     FormatPrint
     Ln = Ln + 2
     
     PrintValue(1) = " ":                        FormatString(1) = "a3"
     PrintValue(2) = BoxE(1):                    FormatString(2) = "a50"
-    PrintValue(3) = " ":                        FormatString(3) = "a1"
-    PrintValue(4) = Box13(1):                   FormatString(4) = "a1"
-    PrintValue(5) = " ":                        FormatString(5) = "a5"
-    PrintValue(6) = Box13(2):                   FormatString(6) = "a1"
-    PrintValue(7) = " ":                        FormatString(7) = "a6"
-    PrintValue(8) = Box13(3):                   FormatString(8) = "a1"
-    PrintValue(9) = " ":                        FormatString(9) = "a7"
-    PrintValue(10) = Box12String(2):            FormatString(10) = "a15"
-    PrintValue(11) = " ":                       FormatString(11) = "~"
+    PrintValue(3) = " ":                        FormatString(3) = "a22"
+    PrintValue(4) = Box12String(2):             FormatString(4) = "a15"
+    PrintValue(5) = " ":                        FormatString(5) = "~"
     FormatPrint
     Ln = Ln + 1
     
@@ -2040,35 +2035,72 @@ Private Sub PrintL2Top()
     
     PrintValue(1) = " ":                        FormatString(1) = "a3"
     PrintValue(2) = BoxE(3):                    FormatString(2) = "a50"
-    PrintValue(3) = Box14String(1):             FormatString(3) = "a19"
-    PrintValue(4) = " ":                        FormatString(4) = "a3"
-    PrintValue(5) = Box12String(3):             FormatString(5) = "a15"
-    PrintValue(6) = " ":                        FormatString(6) = "~"
+    PrintValue(3) = " ":                        FormatString(3) = "a22"
+    PrintValue(4) = Box12String(3):             FormatString(4) = "a15"
+    PrintValue(5) = " ":                        FormatString(5) = "~"
     FormatPrint
     Ln = Ln + 1
     
     PrintValue(1) = " ":                        FormatString(1) = "a3"
     PrintValue(2) = BoxE(4):                    FormatString(2) = "a50"
-    PrintValue(3) = Box14String(2):             FormatString(3) = "a19"
     PrintValue(4) = " ":                        FormatString(4) = "~"
     FormatPrint
     Ln = Ln + 1
     
-    PrintValue(1) = " ":                        FormatString(1) = "a53"
-    PrintValue(2) = Box14String(3):             FormatString(2) = "a19"
-    PrintValue(3) = " ":                        FormatString(3) = "a3"
-    PrintValue(4) = Box12String(4):             FormatString(4) = "a15"
-    PrintValue(5) = " ":                        FormatString(5) = "~"
+    PrintValue(1) = " ":                        FormatString(1) = "a75"
+    PrintValue(2) = Box12String(4):             FormatString(2) = "a15"
+    PrintValue(3) = " ":                        FormatString(3) = "~"
     FormatPrint
     Ln = Ln + 1
     
-    PrintValue(1) = " ":                        FormatString(1) = "a53"
-    PrintValue(2) = Box14String(4):             FormatString(2) = "a19"
+' 3 lines max for box 14
+'    PrintValue(1) = " ":                        FormatString(1) = "a53"
+'    PrintValue(2) = Box14String(4):             FormatString(2) = "a19"
+'    PrintValue(3) = " ":                        FormatString(3) = "~"
+'    FormatPrint
+    
+    ' 2026-12-26 Box 14b
+    ' Ln = Ln + 2
+    
+    If FormCount = 1 Then
+        Ln = 15
+    Else
+        Ln = 48
+    End If
+    
+    PrintValue(1) = " ":                        FormatString(1) = "a52"
+    PrintValue(2) = W2BX(11, 0):                FormatString(2) = "d12"
     PrintValue(3) = " ":                        FormatString(3) = "~"
     FormatPrint
     Ln = Ln + 2
-
+    
+    PrintValue(1) = " ":                        FormatString(1) = "a54"
+    PrintValue(2) = " ":                        FormatString(2) = "a1"
+    PrintValue(3) = Box13(1):                   FormatString(3) = "a1"
+    PrintValue(4) = " ":                        FormatString(4) = "a5"
+    PrintValue(5) = Box13(2):                   FormatString(5) = "a1"
+    PrintValue(6) = " ":                        FormatString(6) = "a6"
+    PrintValue(7) = Box13(3):                   FormatString(7) = "a1"
+    PrintValue(8) = " ":                        FormatString(8) = "~"
+    FormatPrint
+    Ln = Ln + 1
         
+    For I = 1 To 3
+        Ln = Ln + 1
+        PrintValue(1) = " ":                        FormatString(1) = "a54"
+        PrintValue(2) = Box14String(I):             FormatString(2) = "a30"
+        PrintValue(3) = " ":                        FormatString(3) = "~"
+        FormatPrint
+    Next I
+    
+    Ln = Ln + 2
+    PrintValue(1) = " ":                        FormatString(1) = "a53"
+    PrintValue(2) = Box14bString(1):            FormatString(2) = "a3"
+    PrintValue(3) = " ":                        FormatString(3) = "a7"
+    PrintValue(4) = Box14bString(2):            FormatString(4) = "a3"
+    PrintValue(5) = " ":                        FormatString(5) = "~"
+    FormatPrint
+    Ln = Ln + 2
     
 End Sub
 
@@ -2153,10 +2185,10 @@ Dim L4 As Byte
         
     CurY = CurY + YUnits * 2
     CurX = StartX + 230
-    For i = 1 To 4
-        PosPrint CurX, CurY, BoxC(i)
+    For I = 1 To 4
+        PosPrint CurX, CurY, BoxC(I)
         CurY = CurY + YUnits
-    Next i
+    Next I
 
     ' Control #
     BoxD = W2CT
@@ -2166,10 +2198,10 @@ Dim L4 As Byte
 
     CurY = CurY + YUnits * 3
     CurX = StartX + 230
-    For i = 1 To 4
-        PosPrint CurX, CurY, BoxE(i)
+    For I = 1 To 4
+        PosPrint CurX, CurY, BoxE(I)
         CurY = CurY + YUnits
-    Next i
+    Next I
     
     CurY = CurY + YUnits * 1
     CurX = StartX + 340
@@ -2223,6 +2255,12 @@ Dim L4 As Byte
     CurX = StartX + 4040
     PosPrint CurX, CurY, Box12String(4)
     
+    CurY = CurY + YUnits - 200
+    CurX = StartX + 1700
+    PosPrint CurX, CurY, Box14bString(1)
+    CurX = StartX + 2900
+    PosPrint CurX, CurY, Box14bString(2)
+
 End Sub
 
 Private Sub PrintL4State(ByVal StartX As Long, StartY As Long)

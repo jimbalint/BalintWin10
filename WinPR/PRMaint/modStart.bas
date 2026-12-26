@@ -50,9 +50,9 @@ Dim FileExt As String
     
     If x = "" Then         ' set for testing
        BalintFolder = "c:\Balint"
-       BalintFolder = "\\vboxsrv\vm-share\Balint"
+       ' BalintFolder = "\\vboxsrv\vm-share\Balint"
        dbPwd = ""
-       ProgName = UCase("CITY")
+       ProgName = UCase("employee")
        ' ProgName = UCase("test2")
        SysFile = "c:\Balint\Data\GLSystem.mdb"
        UserID = 2

@@ -20,6 +20,64 @@ Begin VB.Form frmW2
    ScaleHeight     =   9360
    ScaleWidth      =   12570
    StartUpPosition =   2  'CenterScreen
+   Begin TDBText6Ctl.TDBText tdbtxtBox14b1 
+      Height          =   375
+      Left            =   4200
+      TabIndex        =   88
+      Top             =   6240
+      Width           =   1215
+      _Version        =   65536
+      _ExtentX        =   2143
+      _ExtentY        =   661
+      Caption         =   "frmW2.frx":0000
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   9
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      DropDown        =   "frmW2.frx":005C
+      Key             =   "frmW2.frx":007A
+      BackColor       =   -2147483643
+      EditMode        =   0
+      ForeColor       =   -2147483640
+      ReadOnly        =   0
+      ShowContextMenu =   1
+      MarginLeft      =   1
+      MarginRight     =   1
+      MarginTop       =   1
+      MarginBottom    =   1
+      Enabled         =   -1
+      MousePointer    =   0
+      Appearance      =   1
+      BorderStyle     =   1
+      AlignHorizontal =   0
+      AlignVertical   =   0
+      MultiLine       =   0
+      ScrollBars      =   0
+      PasswordChar    =   ""
+      AllowSpace      =   -1
+      Format          =   ""
+      FormatMode      =   1
+      AutoConvert     =   -1
+      ErrorBeep       =   0
+      MaxLength       =   3
+      LengthAsByte    =   0
+      Text            =   ""
+      Furigana        =   0
+      HighlightText   =   0
+      IMEMode         =   0
+      IMEStatus       =   0
+      DropWndWidth    =   0
+      DropWndHeight   =   0
+      ScrollBarMode   =   0
+      MoveOnLRKey     =   0
+      OLEDragMode     =   0
+      OLEDropMode     =   0
+   End
    Begin VB.CommandButton cmdLoad 
       Caption         =   "&LOAD"
       Height          =   495
@@ -79,7 +137,7 @@ Begin VB.Form frmW2
    Begin VB.CommandButton cmdLast 
       Height          =   375
       Left            =   11160
-      Picture         =   "frmW2.frx":0000
+      Picture         =   "frmW2.frx":00BE
       Style           =   1  'Graphical
       TabIndex        =   75
       Top             =   6240
@@ -88,7 +146,7 @@ Begin VB.Form frmW2
    Begin VB.CommandButton cmdFirst 
       Height          =   375
       Left            =   7560
-      Picture         =   "frmW2.frx":030A
+      Picture         =   "frmW2.frx":03C8
       Style           =   1  'Graphical
       TabIndex        =   74
       Top             =   6240
@@ -108,7 +166,7 @@ Begin VB.Form frmW2
       Height          =   375
       Left            =   3120
       TabIndex        =   73
-      Top             =   6000
+      Top             =   6240
       Width           =   735
    End
    Begin VB.CommandButton cmdStateAdd 
@@ -125,14 +183,14 @@ Begin VB.Form frmW2
       Height          =   375
       Left            =   2160
       TabIndex        =   72
-      Top             =   6000
+      Top             =   6240
       Width           =   735
    End
    Begin VSFlex8Ctl.VSFlexGrid fgState 
       Height          =   735
       Left            =   240
       TabIndex        =   70
-      Top             =   6480
+      Top             =   6720
       Width           =   6495
       _cx             =   11456
       _cy             =   1296
@@ -247,7 +305,7 @@ Begin VB.Form frmW2
       Height          =   375
       Left            =   3120
       TabIndex        =   67
-      Top             =   7320
+      Top             =   7560
       Width           =   735
    End
    Begin VB.CommandButton cmdCityAdd 
@@ -264,13 +322,13 @@ Begin VB.Form frmW2
       Height          =   375
       Left            =   2160
       TabIndex        =   65
-      Top             =   7320
+      Top             =   7560
       Width           =   735
    End
    Begin VB.CommandButton cmdPrev 
       Height          =   375
       Left            =   8760
-      Picture         =   "frmW2.frx":0614
+      Picture         =   "frmW2.frx":06D2
       Style           =   1  'Graphical
       TabIndex        =   64
       Top             =   6240
@@ -279,7 +337,7 @@ Begin VB.Form frmW2
    Begin VB.CommandButton cmdNext 
       Height          =   375
       Left            =   9960
-      Picture         =   "frmW2.frx":091E
+      Picture         =   "frmW2.frx":09DC
       Style           =   1  'Graphical
       TabIndex        =   63
       Top             =   6240
@@ -343,8 +401,8 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   4471
       _ExtentY        =   873
-      Calculator      =   "frmW2.frx":0C28
-      Caption         =   "frmW2.frx":0C48
+      Calculator      =   "frmW2.frx":0CE6
+      Caption         =   "frmW2.frx":0D06
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -354,9 +412,9 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":0CD0
-      Keys            =   "frmW2.frx":0CEE
-      Spin            =   "frmW2.frx":0D38
+      DropDown        =   "frmW2.frx":0D8E
+      Keys            =   "frmW2.frx":0DAC
+      Spin            =   "frmW2.frx":0DF6
       AlignHorizontal =   1
       AlignVertical   =   0
       Appearance      =   1
@@ -387,7 +445,7 @@ Begin VB.Form frmW2
       ReadOnly        =   0
       Separator       =   ","
       ShowContextMenu =   -1
-      ValueVT         =   2088828933
+      ValueVT         =   5
       Value           =   0
       MaxValueVT      =   5
       MinValueVT      =   5
@@ -433,13 +491,13 @@ Begin VB.Form frmW2
       Width           =   735
    End
    Begin VSFlex8Ctl.VSFlexGrid fgCity 
-      Height          =   1335
+      Height          =   1215
       Left            =   240
       TabIndex        =   28
-      Top             =   7800
+      Top             =   8040
       Width           =   6495
       _cx             =   11456
-      _cy             =   2355
+      _cy             =   2143
       Appearance      =   1
       BorderStyle     =   1
       Enabled         =   -1  'True
@@ -578,7 +636,7 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   5530
       _ExtentY        =   882
-      Caption         =   "frmW2.frx":0D60
+      Caption         =   "frmW2.frx":0E1E
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -588,8 +646,8 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":0DFC
-      Key             =   "frmW2.frx":0E1A
+      DropDown        =   "frmW2.frx":0EBA
+      Key             =   "frmW2.frx":0ED8
       BackColor       =   -2147483643
       EditMode        =   0
       ForeColor       =   -2147483640
@@ -654,8 +712,8 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   3201
       _ExtentY        =   529
-      Calculator      =   "frmW2.frx":0E5E
-      Caption         =   "frmW2.frx":0E7E
+      Calculator      =   "frmW2.frx":0F1C
+      Caption         =   "frmW2.frx":0F3C
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -665,9 +723,9 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":0EEA
-      Keys            =   "frmW2.frx":0F08
-      Spin            =   "frmW2.frx":0F52
+      DropDown        =   "frmW2.frx":0FA8
+      Keys            =   "frmW2.frx":0FC6
+      Spin            =   "frmW2.frx":1010
       AlignHorizontal =   1
       AlignVertical   =   2
       Appearance      =   1
@@ -712,7 +770,7 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   7646
       _ExtentY        =   882
-      Caption         =   "frmW2.frx":0F7A
+      Caption         =   "frmW2.frx":1038
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -722,8 +780,8 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":101C
-      Key             =   "frmW2.frx":103A
+      DropDown        =   "frmW2.frx":10DA
+      Key             =   "frmW2.frx":10F8
       BackColor       =   -2147483643
       EditMode        =   0
       ForeColor       =   -2147483640
@@ -770,7 +828,7 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   1085
       _ExtentY        =   529
-      Caption         =   "frmW2.frx":107E
+      Caption         =   "frmW2.frx":113C
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -780,8 +838,8 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":10E2
-      Key             =   "frmW2.frx":1100
+      DropDown        =   "frmW2.frx":11A0
+      Key             =   "frmW2.frx":11BE
       BackColor       =   -2147483643
       EditMode        =   0
       ForeColor       =   -2147483640
@@ -828,7 +886,7 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   7646
       _ExtentY        =   529
-      Caption         =   "frmW2.frx":1144
+      Caption         =   "frmW2.frx":1202
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -838,8 +896,8 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":11A8
-      Key             =   "frmW2.frx":11C6
+      DropDown        =   "frmW2.frx":1266
+      Key             =   "frmW2.frx":1284
       BackColor       =   -2147483643
       EditMode        =   0
       ForeColor       =   -2147483640
@@ -886,7 +944,7 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   7646
       _ExtentY        =   529
-      Caption         =   "frmW2.frx":120A
+      Caption         =   "frmW2.frx":12C8
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -896,8 +954,8 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":126E
-      Key             =   "frmW2.frx":128C
+      DropDown        =   "frmW2.frx":132C
+      Key             =   "frmW2.frx":134A
       BackColor       =   -2147483643
       EditMode        =   0
       ForeColor       =   -2147483640
@@ -944,7 +1002,7 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   7646
       _ExtentY        =   529
-      Caption         =   "frmW2.frx":12D0
+      Caption         =   "frmW2.frx":138E
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -954,8 +1012,8 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":1334
-      Key             =   "frmW2.frx":1352
+      DropDown        =   "frmW2.frx":13F2
+      Key             =   "frmW2.frx":1410
       BackColor       =   -2147483643
       EditMode        =   0
       ForeColor       =   -2147483640
@@ -1002,7 +1060,7 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   7646
       _ExtentY        =   882
-      Caption         =   "frmW2.frx":1396
+      Caption         =   "frmW2.frx":1454
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -1012,8 +1070,8 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":143A
-      Key             =   "frmW2.frx":1458
+      DropDown        =   "frmW2.frx":14F8
+      Key             =   "frmW2.frx":1516
       BackColor       =   -2147483643
       EditMode        =   1
       ForeColor       =   -2147483640
@@ -1060,7 +1118,7 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   7646
       _ExtentY        =   882
-      Caption         =   "frmW2.frx":149C
+      Caption         =   "frmW2.frx":155A
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -1070,8 +1128,8 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":1512
-      Key             =   "frmW2.frx":1530
+      DropDown        =   "frmW2.frx":15D0
+      Key             =   "frmW2.frx":15EE
       BackColor       =   -2147483643
       EditMode        =   0
       ForeColor       =   -2147483640
@@ -1118,7 +1176,7 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   7646
       _ExtentY        =   529
-      Caption         =   "frmW2.frx":1574
+      Caption         =   "frmW2.frx":1632
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -1128,8 +1186,8 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":15D8
-      Key             =   "frmW2.frx":15F6
+      DropDown        =   "frmW2.frx":1696
+      Key             =   "frmW2.frx":16B4
       BackColor       =   -2147483643
       EditMode        =   0
       ForeColor       =   -2147483640
@@ -1176,7 +1234,7 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   7646
       _ExtentY        =   529
-      Caption         =   "frmW2.frx":163A
+      Caption         =   "frmW2.frx":16F8
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -1186,8 +1244,8 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":169E
-      Key             =   "frmW2.frx":16BC
+      DropDown        =   "frmW2.frx":175C
+      Key             =   "frmW2.frx":177A
       BackColor       =   -2147483643
       EditMode        =   0
       ForeColor       =   -2147483640
@@ -1234,7 +1292,7 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   7646
       _ExtentY        =   529
-      Caption         =   "frmW2.frx":1700
+      Caption         =   "frmW2.frx":17BE
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -1244,8 +1302,8 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":1764
-      Key             =   "frmW2.frx":1782
+      DropDown        =   "frmW2.frx":1822
+      Key             =   "frmW2.frx":1840
       BackColor       =   -2147483643
       EditMode        =   0
       ForeColor       =   -2147483640
@@ -1292,7 +1350,7 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   1085
       _ExtentY        =   529
-      Caption         =   "frmW2.frx":17C6
+      Caption         =   "frmW2.frx":1884
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -1302,8 +1360,8 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":182A
-      Key             =   "frmW2.frx":1848
+      DropDown        =   "frmW2.frx":18E8
+      Key             =   "frmW2.frx":1906
       BackColor       =   -2147483643
       EditMode        =   0
       ForeColor       =   -2147483640
@@ -1350,7 +1408,7 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   2355
       _ExtentY        =   529
-      Caption         =   "frmW2.frx":188C
+      Caption         =   "frmW2.frx":194A
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -1360,8 +1418,8 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":18F0
-      Key             =   "frmW2.frx":190E
+      DropDown        =   "frmW2.frx":19AE
+      Key             =   "frmW2.frx":19CC
       BackColor       =   -2147483643
       EditMode        =   0
       ForeColor       =   -2147483640
@@ -1408,7 +1466,7 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   2355
       _ExtentY        =   529
-      Caption         =   "frmW2.frx":1952
+      Caption         =   "frmW2.frx":1A10
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -1418,8 +1476,8 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":19B6
-      Key             =   "frmW2.frx":19D4
+      DropDown        =   "frmW2.frx":1A74
+      Key             =   "frmW2.frx":1A92
       BackColor       =   -2147483643
       EditMode        =   0
       ForeColor       =   -2147483640
@@ -1466,8 +1524,8 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   4471
       _ExtentY        =   873
-      Calculator      =   "frmW2.frx":1A18
-      Caption         =   "frmW2.frx":1A38
+      Calculator      =   "frmW2.frx":1AD6
+      Caption         =   "frmW2.frx":1AF6
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -1477,9 +1535,9 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":1AC8
-      Keys            =   "frmW2.frx":1AE6
-      Spin            =   "frmW2.frx":1B30
+      DropDown        =   "frmW2.frx":1B86
+      Keys            =   "frmW2.frx":1BA4
+      Spin            =   "frmW2.frx":1BEE
       AlignHorizontal =   1
       AlignVertical   =   0
       Appearance      =   1
@@ -1510,7 +1568,7 @@ Begin VB.Form frmW2
       ReadOnly        =   0
       Separator       =   ","
       ShowContextMenu =   -1
-      ValueVT         =   2088828933
+      ValueVT         =   5
       Value           =   0
       MaxValueVT      =   5
       MinValueVT      =   5
@@ -1524,8 +1582,8 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   4471
       _ExtentY        =   873
-      Calculator      =   "frmW2.frx":1B58
-      Caption         =   "frmW2.frx":1B78
+      Calculator      =   "frmW2.frx":1C16
+      Caption         =   "frmW2.frx":1C36
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -1535,9 +1593,9 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":1BFC
-      Keys            =   "frmW2.frx":1C1A
-      Spin            =   "frmW2.frx":1C64
+      DropDown        =   "frmW2.frx":1CBA
+      Keys            =   "frmW2.frx":1CD8
+      Spin            =   "frmW2.frx":1D22
       AlignHorizontal =   1
       AlignVertical   =   0
       Appearance      =   1
@@ -1568,7 +1626,7 @@ Begin VB.Form frmW2
       ReadOnly        =   0
       Separator       =   ","
       ShowContextMenu =   -1
-      ValueVT         =   2088828933
+      ValueVT         =   5
       Value           =   0
       MaxValueVT      =   5
       MinValueVT      =   5
@@ -1582,8 +1640,8 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   4471
       _ExtentY        =   873
-      Calculator      =   "frmW2.frx":1C8C
-      Caption         =   "frmW2.frx":1CAC
+      Calculator      =   "frmW2.frx":1D4A
+      Caption         =   "frmW2.frx":1D6A
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -1593,9 +1651,9 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":1D24
-      Keys            =   "frmW2.frx":1D42
-      Spin            =   "frmW2.frx":1D8C
+      DropDown        =   "frmW2.frx":1DE2
+      Keys            =   "frmW2.frx":1E00
+      Spin            =   "frmW2.frx":1E4A
       AlignHorizontal =   1
       AlignVertical   =   0
       Appearance      =   1
@@ -1626,7 +1684,7 @@ Begin VB.Form frmW2
       ReadOnly        =   0
       Separator       =   ","
       ShowContextMenu =   -1
-      ValueVT         =   1245189
+      ValueVT         =   5
       Value           =   0
       MaxValueVT      =   5
       MinValueVT      =   5
@@ -1640,8 +1698,8 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   4471
       _ExtentY        =   873
-      Calculator      =   "frmW2.frx":1DB4
-      Caption         =   "frmW2.frx":1DD4
+      Calculator      =   "frmW2.frx":1E72
+      Caption         =   "frmW2.frx":1E92
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -1651,9 +1709,9 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":1E52
-      Keys            =   "frmW2.frx":1E70
-      Spin            =   "frmW2.frx":1EBA
+      DropDown        =   "frmW2.frx":1F10
+      Keys            =   "frmW2.frx":1F2E
+      Spin            =   "frmW2.frx":1F78
       AlignHorizontal =   1
       AlignVertical   =   0
       Appearance      =   1
@@ -1684,7 +1742,7 @@ Begin VB.Form frmW2
       ReadOnly        =   0
       Separator       =   ","
       ShowContextMenu =   -1
-      ValueVT         =   1245189
+      ValueVT         =   5
       Value           =   0
       MaxValueVT      =   5
       MinValueVT      =   5
@@ -1698,8 +1756,8 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   4471
       _ExtentY        =   873
-      Calculator      =   "frmW2.frx":1EE2
-      Caption         =   "frmW2.frx":1F02
+      Calculator      =   "frmW2.frx":1FA0
+      Caption         =   "frmW2.frx":1FC0
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -1709,9 +1767,9 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":1F7C
-      Keys            =   "frmW2.frx":1F9A
-      Spin            =   "frmW2.frx":1FE4
+      DropDown        =   "frmW2.frx":203A
+      Keys            =   "frmW2.frx":2058
+      Spin            =   "frmW2.frx":20A2
       AlignHorizontal =   1
       AlignVertical   =   0
       Appearance      =   1
@@ -1742,7 +1800,7 @@ Begin VB.Form frmW2
       ReadOnly        =   0
       Separator       =   ","
       ShowContextMenu =   -1
-      ValueVT         =   1245189
+      ValueVT         =   5
       Value           =   0
       MaxValueVT      =   5
       MinValueVT      =   5
@@ -1756,8 +1814,8 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   4471
       _ExtentY        =   873
-      Calculator      =   "frmW2.frx":200C
-      Caption         =   "frmW2.frx":202C
+      Calculator      =   "frmW2.frx":20CA
+      Caption         =   "frmW2.frx":20EA
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -1767,9 +1825,9 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":20AE
-      Keys            =   "frmW2.frx":20CC
-      Spin            =   "frmW2.frx":2116
+      DropDown        =   "frmW2.frx":216C
+      Keys            =   "frmW2.frx":218A
+      Spin            =   "frmW2.frx":21D4
       AlignHorizontal =   1
       AlignVertical   =   0
       Appearance      =   1
@@ -1814,8 +1872,8 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   4471
       _ExtentY        =   873
-      Calculator      =   "frmW2.frx":213E
-      Caption         =   "frmW2.frx":215E
+      Calculator      =   "frmW2.frx":21FC
+      Caption         =   "frmW2.frx":221C
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -1825,9 +1883,9 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":21D4
-      Keys            =   "frmW2.frx":21F2
-      Spin            =   "frmW2.frx":223C
+      DropDown        =   "frmW2.frx":2292
+      Keys            =   "frmW2.frx":22B0
+      Spin            =   "frmW2.frx":22FA
       AlignHorizontal =   1
       AlignVertical   =   0
       Appearance      =   1
@@ -1872,8 +1930,8 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   4471
       _ExtentY        =   873
-      Calculator      =   "frmW2.frx":2264
-      Caption         =   "frmW2.frx":2284
+      Calculator      =   "frmW2.frx":2322
+      Caption         =   "frmW2.frx":2342
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -1883,9 +1941,9 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":2304
-      Keys            =   "frmW2.frx":2322
-      Spin            =   "frmW2.frx":236C
+      DropDown        =   "frmW2.frx":23C2
+      Keys            =   "frmW2.frx":23E0
+      Spin            =   "frmW2.frx":242A
       AlignHorizontal =   1
       AlignVertical   =   0
       Appearance      =   1
@@ -1930,8 +1988,8 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   4471
       _ExtentY        =   873
-      Calculator      =   "frmW2.frx":2394
-      Caption         =   "frmW2.frx":23B4
+      Calculator      =   "frmW2.frx":2452
+      Caption         =   "frmW2.frx":2472
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -1941,9 +1999,9 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":243E
-      Keys            =   "frmW2.frx":245C
-      Spin            =   "frmW2.frx":24A6
+      DropDown        =   "frmW2.frx":24FC
+      Keys            =   "frmW2.frx":251A
+      Spin            =   "frmW2.frx":2564
       AlignHorizontal =   1
       AlignVertical   =   0
       Appearance      =   1
@@ -1988,8 +2046,8 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   4471
       _ExtentY        =   873
-      Calculator      =   "frmW2.frx":24CE
-      Caption         =   "frmW2.frx":24EE
+      Calculator      =   "frmW2.frx":258C
+      Caption         =   "frmW2.frx":25AC
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -1999,9 +2057,9 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":256E
-      Keys            =   "frmW2.frx":258C
-      Spin            =   "frmW2.frx":25D6
+      DropDown        =   "frmW2.frx":262C
+      Keys            =   "frmW2.frx":264A
+      Spin            =   "frmW2.frx":2694
       AlignHorizontal =   1
       AlignVertical   =   0
       Appearance      =   1
@@ -2046,8 +2104,8 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   3836
       _ExtentY        =   529
-      Calculator      =   "frmW2.frx":25FE
-      Caption         =   "frmW2.frx":261E
+      Calculator      =   "frmW2.frx":26BC
+      Caption         =   "frmW2.frx":26DC
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -2057,9 +2115,9 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":2672
-      Keys            =   "frmW2.frx":2690
-      Spin            =   "frmW2.frx":26DA
+      DropDown        =   "frmW2.frx":2730
+      Keys            =   "frmW2.frx":274E
+      Spin            =   "frmW2.frx":2798
       AlignHorizontal =   1
       AlignVertical   =   0
       Appearance      =   1
@@ -2104,8 +2162,8 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   3836
       _ExtentY        =   529
-      Calculator      =   "frmW2.frx":2702
-      Caption         =   "frmW2.frx":2722
+      Calculator      =   "frmW2.frx":27C0
+      Caption         =   "frmW2.frx":27E0
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -2115,9 +2173,9 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":2776
-      Keys            =   "frmW2.frx":2794
-      Spin            =   "frmW2.frx":27DE
+      DropDown        =   "frmW2.frx":2834
+      Keys            =   "frmW2.frx":2852
+      Spin            =   "frmW2.frx":289C
       AlignHorizontal =   1
       AlignVertical   =   0
       Appearance      =   1
@@ -2162,8 +2220,8 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   3836
       _ExtentY        =   529
-      Calculator      =   "frmW2.frx":2806
-      Caption         =   "frmW2.frx":2826
+      Calculator      =   "frmW2.frx":28C4
+      Caption         =   "frmW2.frx":28E4
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -2173,9 +2231,9 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":287A
-      Keys            =   "frmW2.frx":2898
-      Spin            =   "frmW2.frx":28E2
+      DropDown        =   "frmW2.frx":2938
+      Keys            =   "frmW2.frx":2956
+      Spin            =   "frmW2.frx":29A0
       AlignHorizontal =   1
       AlignVertical   =   0
       Appearance      =   1
@@ -2220,8 +2278,8 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   3836
       _ExtentY        =   529
-      Calculator      =   "frmW2.frx":290A
-      Caption         =   "frmW2.frx":292A
+      Calculator      =   "frmW2.frx":29C8
+      Caption         =   "frmW2.frx":29E8
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -2231,9 +2289,9 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":297E
-      Keys            =   "frmW2.frx":299C
-      Spin            =   "frmW2.frx":29E6
+      DropDown        =   "frmW2.frx":2A3C
+      Keys            =   "frmW2.frx":2A5A
+      Spin            =   "frmW2.frx":2AA4
       AlignHorizontal =   1
       AlignVertical   =   0
       Appearance      =   1
@@ -2278,8 +2336,8 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   2778
       _ExtentY        =   529
-      Calculator      =   "frmW2.frx":2A0E
-      Caption         =   "frmW2.frx":2A2E
+      Calculator      =   "frmW2.frx":2ACC
+      Caption         =   "frmW2.frx":2AEC
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -2289,9 +2347,9 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":2A82
-      Keys            =   "frmW2.frx":2AA0
-      Spin            =   "frmW2.frx":2AEA
+      DropDown        =   "frmW2.frx":2B40
+      Keys            =   "frmW2.frx":2B5E
+      Spin            =   "frmW2.frx":2BA8
       AlignHorizontal =   1
       AlignVertical   =   0
       Appearance      =   1
@@ -2336,8 +2394,8 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   2778
       _ExtentY        =   529
-      Calculator      =   "frmW2.frx":2B12
-      Caption         =   "frmW2.frx":2B32
+      Calculator      =   "frmW2.frx":2BD0
+      Caption         =   "frmW2.frx":2BF0
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -2347,9 +2405,9 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":2B86
-      Keys            =   "frmW2.frx":2BA4
-      Spin            =   "frmW2.frx":2BEE
+      DropDown        =   "frmW2.frx":2C44
+      Keys            =   "frmW2.frx":2C62
+      Spin            =   "frmW2.frx":2CAC
       AlignHorizontal =   1
       AlignVertical   =   0
       Appearance      =   1
@@ -2394,8 +2452,8 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   2778
       _ExtentY        =   529
-      Calculator      =   "frmW2.frx":2C16
-      Caption         =   "frmW2.frx":2C36
+      Calculator      =   "frmW2.frx":2CD4
+      Caption         =   "frmW2.frx":2CF4
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -2405,9 +2463,9 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":2C8A
-      Keys            =   "frmW2.frx":2CA8
-      Spin            =   "frmW2.frx":2CF2
+      DropDown        =   "frmW2.frx":2D48
+      Keys            =   "frmW2.frx":2D66
+      Spin            =   "frmW2.frx":2DB0
       AlignHorizontal =   1
       AlignVertical   =   0
       Appearance      =   1
@@ -2452,8 +2510,8 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   2778
       _ExtentY        =   529
-      Calculator      =   "frmW2.frx":2D1A
-      Caption         =   "frmW2.frx":2D3A
+      Calculator      =   "frmW2.frx":2DD8
+      Caption         =   "frmW2.frx":2DF8
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -2463,9 +2521,9 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":2D8E
-      Keys            =   "frmW2.frx":2DAC
-      Spin            =   "frmW2.frx":2DF6
+      DropDown        =   "frmW2.frx":2E4C
+      Keys            =   "frmW2.frx":2E6A
+      Spin            =   "frmW2.frx":2EB4
       AlignHorizontal =   1
       AlignVertical   =   0
       Appearance      =   1
@@ -2510,7 +2568,7 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   2990
       _ExtentY        =   529
-      Caption         =   "frmW2.frx":2E1E
+      Caption         =   "frmW2.frx":2EDC
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -2520,8 +2578,8 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":2E82
-      Key             =   "frmW2.frx":2EA0
+      DropDown        =   "frmW2.frx":2F40
+      Key             =   "frmW2.frx":2F5E
       BackColor       =   -2147483643
       EditMode        =   0
       ForeColor       =   -2147483640
@@ -2568,7 +2626,7 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   3413
       _ExtentY        =   529
-      Caption         =   "frmW2.frx":2EE4
+      Caption         =   "frmW2.frx":2FA2
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -2578,8 +2636,8 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":2F48
-      Key             =   "frmW2.frx":2F66
+      DropDown        =   "frmW2.frx":3006
+      Key             =   "frmW2.frx":3024
       BackColor       =   -2147483643
       EditMode        =   0
       ForeColor       =   -2147483640
@@ -2626,7 +2684,7 @@ Begin VB.Form frmW2
       _Version        =   65536
       _ExtentX        =   873
       _ExtentY        =   529
-      Caption         =   "frmW2.frx":2FAA
+      Caption         =   "frmW2.frx":3068
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   9
@@ -2636,8 +2694,8 @@ Begin VB.Form frmW2
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      DropDown        =   "frmW2.frx":300E
-      Key             =   "frmW2.frx":302C
+      DropDown        =   "frmW2.frx":30CC
+      Key             =   "frmW2.frx":30EA
       BackColor       =   -2147483643
       EditMode        =   0
       ForeColor       =   -2147483640
@@ -2662,6 +2720,64 @@ Begin VB.Form frmW2
       AutoConvert     =   -1
       ErrorBeep       =   0
       MaxLength       =   0
+      LengthAsByte    =   0
+      Text            =   ""
+      Furigana        =   0
+      HighlightText   =   0
+      IMEMode         =   0
+      IMEStatus       =   0
+      DropWndWidth    =   0
+      DropWndHeight   =   0
+      ScrollBarMode   =   0
+      MoveOnLRKey     =   0
+      OLEDragMode     =   0
+      OLEDropMode     =   0
+   End
+   Begin TDBText6Ctl.TDBText tdbtxtBox14b2 
+      Height          =   375
+      Left            =   5640
+      TabIndex        =   89
+      Top             =   6240
+      Width           =   1215
+      _Version        =   65536
+      _ExtentX        =   2143
+      _ExtentY        =   661
+      Caption         =   "frmW2.frx":312E
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   9
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      DropDown        =   "frmW2.frx":318A
+      Key             =   "frmW2.frx":31A8
+      BackColor       =   -2147483643
+      EditMode        =   0
+      ForeColor       =   -2147483640
+      ReadOnly        =   0
+      ShowContextMenu =   1
+      MarginLeft      =   1
+      MarginRight     =   1
+      MarginTop       =   1
+      MarginBottom    =   1
+      Enabled         =   -1
+      MousePointer    =   0
+      Appearance      =   1
+      BorderStyle     =   1
+      AlignHorizontal =   0
+      AlignVertical   =   0
+      MultiLine       =   0
+      ScrollBars      =   0
+      PasswordChar    =   ""
+      AllowSpace      =   -1
+      Format          =   ""
+      FormatMode      =   1
+      AutoConvert     =   -1
+      ErrorBeep       =   0
+      MaxLength       =   3
       LengthAsByte    =   0
       Text            =   ""
       Furigana        =   0
@@ -2730,7 +2846,7 @@ Begin VB.Form frmW2
       Height          =   255
       Left            =   240
       TabIndex        =   71
-      Top             =   6120
+      Top             =   6360
       Width           =   1575
    End
    Begin VB.Label Label14 
@@ -2755,7 +2871,7 @@ Begin VB.Form frmW2
       Height          =   255
       Left            =   240
       TabIndex        =   66
-      Top             =   7440
+      Top             =   7680
       Width           =   1455
    End
    Begin VB.Label lblTaxYear 
@@ -2869,7 +2985,7 @@ Begin VB.Form frmW2
       Width           =   375
    End
    Begin VB.Label Label8 
-      Caption         =   "14  Other"
+      Caption         =   "14a  Other"
       BeginProperty Font 
          Name            =   "Arial"
          Size            =   8.25
@@ -3259,7 +3375,21 @@ Dim SelYear As Long
 End Sub
 
 Private Sub Box12Init(ByRef cmb As ComboBox)
-        
+
+    ' Trump codes <<<
+    For I = 1 To 3
+        If I = 1 Then x = "(TP) Qual OT Comp."
+        If I = 2 Then x = "(TT) Cash Tips Reported"
+        If I = 3 Then x = "(TA) Trump Acct Contr."
+        SQLString = "SELECT * FROM PRGlobal WHERE TypeCode = " & PREquate.GlobalTypeW2Box12 & " and Description = '" & x & "'"
+        If Not PRGlobal.GetBySQL(SQLString) Then
+            PRGlobal.Clear
+            PRGlobal.TypeCode = PREquate.GlobalTypeW2Box12
+            PRGlobal.Description = x
+            PRGlobal.Save (Equate.RecAdd)
+        End If
+    Next I
+
     With cmb
         .AddItem ""
         .ItemData(.NewIndex) = 0
@@ -3345,6 +3475,11 @@ Dim W2ID As Long
         
     Do
     
+        If PRW4.GetByEmployeeID(PREmployee.EmployeeID) = False Then
+            MsgBox "PRW4 record not found!" & vbCrLf & PREmployee.EmployeeID, vbExclamation
+            GoBack
+        End If
+        
         ct = ct + 1
         frmProgress.lblMsg2 = PREmployee.LFName & " " & _
                               PREmployee.EmployeeNumber & " " & _
@@ -3401,6 +3536,9 @@ Dim W2ID As Long
             PRW2.Box4_SSTax = PRW2.Box4_SSTax + PRHist.SSTax
             PRW2.Box5_MedWages = PRW2.Box5_MedWages + PRHist.MEDWage
             PRW2.Box6_MedTax = PRW2.Box6_MedTax + PRHist.MedTax
+            
+            PRW2.OT_Pay = PRW2.OT_Pay + PRHist.OTAmount
+            
             ' prw2.Box7_SSTips=prw2.Box7_SSTips+prhist.tip
             ' prw2.Box8_AllocTips
             ' prw2.Box9_EIC
@@ -3436,6 +3574,12 @@ Dim W2ID As Long
           ' 2020-01-15 - use 1099 flag
         ' - above code commented out for ET???? idk
         If PREmployee.x1099Employee <> 0 Then GoTo NextEmployee
+        
+        ' 2026-12-26 - Box 12 TP - half of overtime pay
+        If PRW2.OT_Pay > 0 Then
+            PRW2.Box12A_Code = "#"
+            PRW2.Box12A_Amount = PRW2.OT_Pay / 2
+        End If
         
         SQLString = "SELECT * FROM PRDist WHERE EmployeeID = " & PREmployee.EmployeeID & " " & _
                     "AND YearMonth >= " & StartYM & " AND YearMonth <= " & EndYM
@@ -3584,6 +3728,9 @@ Dim W2ID As Long
                 If PRItemHist.GetNext = False Then Exit Do
             Loop
         End If
+
+        PRW2.Box14b1 = PRW4.Box14b1
+        PRW2.Box14b2 = PRW4.Box14b2
 
         PRW2.Save (Equate.RecAdd)
 
@@ -3863,6 +4010,9 @@ Private Sub DisplayData()
     cmbPoint Me.cmbW2Box14d, PRW2.Box14D_ID
     Me.tdbLine14d = PRW2.Box14D_Amount
 
+    Me.tdbtxtBox14b1 = PRW2.Box14b1
+    Me.tdbtxtBox14b2 = PRW2.Box14b2
+
     ' state/city grid
     SQLString = "SELECT * FROM PRW2State WHERE W2ID = " & PRW2.W2ID & " " & _
                 "AND TaxYear = " & Me.cmbTaxYear.ItemData(Me.cmbTaxYear.ListIndex)
@@ -4043,6 +4193,9 @@ Private Sub SaveData()
 
     PRW2.Void = Me.chkVoid
     PRW2.Skip = Me.chkSkip
+
+    PRW2.Box14b1 = Me.tdbtxtBox14b1
+    PRW2.Box14b2 = Me.tdbtxtBox14b2
 
     PRW2.Save (Equate.RecPut)
 

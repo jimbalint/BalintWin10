@@ -110,152 +110,155 @@ Begin VB.Form frmEmpForm
       Tab(1).Control(5).Enabled=   0   'False
       Tab(1).Control(6)=   "Label13"
       Tab(1).Control(6).Enabled=   0   'False
-      Tab(1).Control(7)=   "curSalaryAmt"
+      Tab(1).Control(7)=   "tdbtxtBox14b2"
       Tab(1).Control(7).Enabled=   0   'False
-      Tab(1).Control(8)=   "curHourlyAmt"
+      Tab(1).Control(8)=   "curSalaryAmt"
       Tab(1).Control(8).Enabled=   0   'False
-      Tab(1).Control(9)=   "chkNoStateTax"
+      Tab(1).Control(9)=   "curHourlyAmt"
       Tab(1).Control(9).Enabled=   0   'False
-      Tab(1).Control(10)=   "chkNoFedTax"
+      Tab(1).Control(10)=   "chkNoStateTax"
       Tab(1).Control(10).Enabled=   0   'False
-      Tab(1).Control(11)=   "chkNoSSTax"
+      Tab(1).Control(11)=   "chkNoFedTax"
       Tab(1).Control(11).Enabled=   0   'False
-      Tab(1).Control(12)=   "chkSalaried"
+      Tab(1).Control(12)=   "chkNoSSTax"
       Tab(1).Control(12).Enabled=   0   'False
-      Tab(1).Control(13)=   "chkNoCityTax"
+      Tab(1).Control(13)=   "chkSalaried"
       Tab(1).Control(13).Enabled=   0   'False
-      Tab(1).Control(14)=   "chkNoFedUnemp"
+      Tab(1).Control(14)=   "chkNoCityTax"
       Tab(1).Control(14).Enabled=   0   'False
-      Tab(1).Control(15)=   "chkNoStateUnemp"
+      Tab(1).Control(15)=   "chkNoFedUnemp"
       Tab(1).Control(15).Enabled=   0   'False
-      Tab(1).Control(16)=   "chkSWTMarried"
+      Tab(1).Control(16)=   "chkNoStateUnemp"
       Tab(1).Control(16).Enabled=   0   'False
-      Tab(1).Control(17)=   "chkFWTMarried"
+      Tab(1).Control(17)=   "chkSWTMarried"
       Tab(1).Control(17).Enabled=   0   'False
-      Tab(1).Control(18)=   "chkNoMedTax"
+      Tab(1).Control(18)=   "chkFWTMarried"
       Tab(1).Control(18).Enabled=   0   'False
-      Tab(1).Control(19)=   "Frame1"
+      Tab(1).Control(19)=   "chkNoMedTax"
       Tab(1).Control(19).Enabled=   0   'False
-      Tab(1).Control(20)=   "Frame2"
+      Tab(1).Control(20)=   "Frame1"
       Tab(1).Control(20).Enabled=   0   'False
-      Tab(1).Control(21)=   "Frame3"
+      Tab(1).Control(21)=   "Frame2"
       Tab(1).Control(21).Enabled=   0   'False
-      Tab(1).Control(22)=   "Frame4"
+      Tab(1).Control(22)=   "Frame3"
       Tab(1).Control(22).Enabled=   0   'False
-      Tab(1).Control(23)=   "cmbPPY"
+      Tab(1).Control(23)=   "Frame4"
       Tab(1).Control(23).Enabled=   0   'False
-      Tab(1).Control(24)=   "chkCourtAdd"
+      Tab(1).Control(24)=   "cmbPPY"
       Tab(1).Control(24).Enabled=   0   'False
-      Tab(1).Control(25)=   "cmbEEDfltCity"
+      Tab(1).Control(25)=   "chkCourtAdd"
       Tab(1).Control(25).Enabled=   0   'False
-      Tab(1).Control(26)=   "cmbCourtCWT"
+      Tab(1).Control(26)=   "cmbEEDfltCity"
       Tab(1).Control(26).Enabled=   0   'False
-      Tab(1).Control(27)=   "cmbEEDefaultJob"
+      Tab(1).Control(27)=   "cmbCourtCWT"
       Tab(1).Control(27).Enabled=   0   'False
-      Tab(1).Control(28)=   "cmbPRW4"
+      Tab(1).Control(28)=   "cmbEEDefaultJob"
       Tab(1).Control(28).Enabled=   0   'False
-      Tab(1).Control(29)=   "chkW4_2Jobs"
+      Tab(1).Control(29)=   "cmbPRW4"
       Tab(1).Control(29).Enabled=   0   'False
-      Tab(1).Control(30)=   "tdbnumW4Dependents"
+      Tab(1).Control(30)=   "chkW4_2Jobs"
       Tab(1).Control(30).Enabled=   0   'False
-      Tab(1).Control(31)=   "tdbnumW4OtherDependents"
+      Tab(1).Control(31)=   "tdbnumW4Dependents"
       Tab(1).Control(31).Enabled=   0   'False
-      Tab(1).Control(32)=   "tdbnumW4OtherIncome"
+      Tab(1).Control(32)=   "tdbnumW4OtherDependents"
       Tab(1).Control(32).Enabled=   0   'False
-      Tab(1).Control(33)=   "tdbnumW4Deductions"
+      Tab(1).Control(33)=   "tdbnumW4OtherIncome"
       Tab(1).Control(33).Enabled=   0   'False
-      Tab(1).Control(34)=   "tdbnumW4ExtraWH"
+      Tab(1).Control(34)=   "tdbnumW4Deductions"
       Tab(1).Control(34).Enabled=   0   'False
-      Tab(1).ControlCount=   35
+      Tab(1).Control(35)=   "tdbnumW4ExtraWH"
+      Tab(1).Control(35).Enabled=   0   'False
+      Tab(1).Control(36)=   "tdbtxtBox14b1"
+      Tab(1).Control(36).Enabled=   0   'False
+      Tab(1).ControlCount=   37
       TabCaption(2)   =   "DATES AND OTHER INFORMATION (F4)"
       TabPicture(2)   =   "frmEmpForm.frx":0038
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "cmbRaceCode"
-      Tab(2).Control(1)=   "cmbMaritalStatus"
-      Tab(2).Control(2)=   "cmbEducationLevel"
-      Tab(2).Control(3)=   "cmbShiftCode"
-      Tab(2).Control(4)=   "cmbSex"
-      Tab(2).Control(5)=   "lngWorkCompNo"
-      Tab(2).Control(6)=   "cmbTermReason"
-      Tab(2).Control(7)=   "dteDateTerminated"
-      Tab(2).Control(8)=   "DteDateHired"
-      Tab(2).Control(9)=   "dteDateLastRaise"
+      Tab(2).Control(0)=   "Label3"
+      Tab(2).Control(1)=   "Label5"
+      Tab(2).Control(2)=   "Label6"
+      Tab(2).Control(3)=   "Label7"
+      Tab(2).Control(4)=   "Label8"
+      Tab(2).Control(5)=   "Label4"
+      Tab(2).Control(6)=   "dteDateLastRecall"
+      Tab(2).Control(7)=   "dteDateLastLayoff"
+      Tab(2).Control(8)=   "dteDateLastPaid"
+      Tab(2).Control(9)=   "DteDateofBirth"
       Tab(2).Control(10)=   "dteDateLastReview"
-      Tab(2).Control(11)=   "DteDateofBirth"
-      Tab(2).Control(12)=   "dteDateLastPaid"
-      Tab(2).Control(13)=   "dteDateLastLayoff"
-      Tab(2).Control(14)=   "dteDateLastRecall"
-      Tab(2).Control(15)=   "Label4"
-      Tab(2).Control(16)=   "Label8"
-      Tab(2).Control(17)=   "Label7"
-      Tab(2).Control(18)=   "Label6"
-      Tab(2).Control(19)=   "Label5"
-      Tab(2).Control(20)=   "Label3"
+      Tab(2).Control(11)=   "dteDateLastRaise"
+      Tab(2).Control(12)=   "DteDateHired"
+      Tab(2).Control(13)=   "dteDateTerminated"
+      Tab(2).Control(14)=   "cmbTermReason"
+      Tab(2).Control(15)=   "lngWorkCompNo"
+      Tab(2).Control(16)=   "cmbSex"
+      Tab(2).Control(17)=   "cmbShiftCode"
+      Tab(2).Control(18)=   "cmbEducationLevel"
+      Tab(2).Control(19)=   "cmbMaritalStatus"
+      Tab(2).Control(20)=   "cmbRaceCode"
       Tab(2).ControlCount=   21
       TabCaption(3)   =   "OTHER EARNINGS AND DEDUCTIONS (F5)"
       TabPicture(3)   =   "frmEmpForm.frx":0054
       Tab(3).ControlEnabled=   0   'False
-      Tab(3).Control(0)=   "cmbOECity"
-      Tab(3).Control(1)=   "cmbRateDiff"
-      Tab(3).Control(2)=   "cmdItemUpdate"
-      Tab(3).Control(3)=   "cmdBasis"
-      Tab(3).Control(4)=   "chkSickPay"
-      Tab(3).Control(5)=   "chkDirDepRpt"
-      Tab(3).Control(6)=   "tdbtxtItemComment"
-      Tab(3).Control(7)=   "cmbW2Box14"
-      Tab(3).Control(8)=   "cmbW2Box12"
-      Tab(3).Control(9)=   "chkPension"
-      Tab(3).Control(10)=   "chkOEDEDNoSUNTax"
-      Tab(3).Control(11)=   "chkOEDEDNoFUNTax"
-      Tab(3).Control(12)=   "chkOEDEDNoCWTTax"
-      Tab(3).Control(13)=   "chkOEDEDNoSWTTax"
-      Tab(3).Control(14)=   "chkOEDEDNoFWTTax"
-      Tab(3).Control(15)=   "chkOEDEDNoMedTax"
-      Tab(3).Control(16)=   "chkOEDEDNoSSTax"
-      Tab(3).Control(17)=   "cmdOEDEDDelete"
-      Tab(3).Control(18)=   "cmdOEDEDAdd"
-      Tab(3).Control(19)=   "tdbnumMaxAmt"
-      Tab(3).Control(20)=   "tdbnumAmtPct"
-      Tab(3).Control(21)=   "chkNotNet"
-      Tab(3).Control(22)=   "chkTips"
-      Tab(3).Control(23)=   "fraItmBasis"
-      Tab(3).Control(24)=   "chkUseEmpDef"
-      Tab(3).Control(25)=   "chkActive"
-      Tab(3).Control(26)=   "fgOEDED"
-      Tab(3).Control(27)=   "Label21"
-      Tab(3).Control(28)=   "lblRateDiff"
-      Tab(3).Control(29)=   "Line1"
-      Tab(3).Control(30)=   "lblW214"
-      Tab(3).Control(31)=   "lblW212"
-      Tab(3).Control(32)=   "lblOEDEDTitle"
-      Tab(3).Control(33)=   "Label10"
+      Tab(3).Control(0)=   "Label10"
+      Tab(3).Control(1)=   "lblOEDEDTitle"
+      Tab(3).Control(2)=   "lblW212"
+      Tab(3).Control(3)=   "lblW214"
+      Tab(3).Control(4)=   "Line1"
+      Tab(3).Control(5)=   "lblRateDiff"
+      Tab(3).Control(6)=   "Label21"
+      Tab(3).Control(7)=   "fgOEDED"
+      Tab(3).Control(8)=   "chkActive"
+      Tab(3).Control(9)=   "chkUseEmpDef"
+      Tab(3).Control(10)=   "fraItmBasis"
+      Tab(3).Control(11)=   "chkTips"
+      Tab(3).Control(12)=   "chkNotNet"
+      Tab(3).Control(13)=   "tdbnumAmtPct"
+      Tab(3).Control(14)=   "tdbnumMaxAmt"
+      Tab(3).Control(15)=   "cmdOEDEDAdd"
+      Tab(3).Control(16)=   "cmdOEDEDDelete"
+      Tab(3).Control(17)=   "chkOEDEDNoSSTax"
+      Tab(3).Control(18)=   "chkOEDEDNoMedTax"
+      Tab(3).Control(19)=   "chkOEDEDNoFWTTax"
+      Tab(3).Control(20)=   "chkOEDEDNoSWTTax"
+      Tab(3).Control(21)=   "chkOEDEDNoCWTTax"
+      Tab(3).Control(22)=   "chkOEDEDNoFUNTax"
+      Tab(3).Control(23)=   "chkOEDEDNoSUNTax"
+      Tab(3).Control(24)=   "chkPension"
+      Tab(3).Control(25)=   "cmbW2Box12"
+      Tab(3).Control(26)=   "cmbW2Box14"
+      Tab(3).Control(27)=   "tdbtxtItemComment"
+      Tab(3).Control(28)=   "chkDirDepRpt"
+      Tab(3).Control(29)=   "chkSickPay"
+      Tab(3).Control(30)=   "cmdBasis"
+      Tab(3).Control(31)=   "cmdItemUpdate"
+      Tab(3).Control(32)=   "cmbRateDiff"
+      Tab(3).Control(33)=   "cmbOECity"
       Tab(3).ControlCount=   34
       TabCaption(4)   =   "DIRECT DEPOSIT (F6)"
       TabPicture(4)   =   "frmEmpForm.frx":0070
       Tab(4).ControlEnabled=   0   'False
-      Tab(4).Control(0)=   "cmdDDUpdate"
-      Tab(4).Control(1)=   "cmdDirDepDelete"
-      Tab(4).Control(2)=   "cmdDirDepAdd"
-      Tab(4).Control(3)=   "tdbnumDDAmount"
-      Tab(4).Control(4)=   "fraBasis"
+      Tab(4).Control(0)=   "txtAccount"
+      Tab(4).Control(1)=   "txtABA"
+      Tab(4).Control(2)=   "fgDirDep"
+      Tab(4).Control(3)=   "txtBankName"
+      Tab(4).Control(4)=   "chkDirDepActive"
       Tab(4).Control(5)=   "fraType"
-      Tab(4).Control(6)=   "chkDirDepActive"
-      Tab(4).Control(7)=   "txtBankName"
-      Tab(4).Control(8)=   "fgDirDep"
-      Tab(4).Control(9)=   "txtABA"
-      Tab(4).Control(10)=   "txtAccount"
+      Tab(4).Control(6)=   "fraBasis"
+      Tab(4).Control(7)=   "tdbnumDDAmount"
+      Tab(4).Control(8)=   "cmdDirDepAdd"
+      Tab(4).Control(9)=   "cmdDirDepDelete"
+      Tab(4).Control(10)=   "cmdDDUpdate"
       Tab(4).ControlCount=   11
-      Begin TDBNumber6Ctl.TDBNumber tdbnumW4ExtraWH 
-         Height          =   375
-         Left            =   7800
-         TabIndex        =   154
-         Top             =   4920
-         Width           =   4815
+      Begin TDBText6Ctl.TDBText tdbtxtBox14b1 
+         Height          =   735
+         Left            =   6840
+         TabIndex        =   155
+         Top             =   7680
+         Width           =   1095
          _Version        =   65536
-         _ExtentX        =   8493
-         _ExtentY        =   661
-         Calculator      =   "frmEmpForm.frx":008C
-         Caption         =   "frmEmpForm.frx":00AC
+         _ExtentX        =   1931
+         _ExtentY        =   1296
+         Caption         =   "frmEmpForm.frx":008C
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -265,9 +268,68 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":0136
-         Keys            =   "frmEmpForm.frx":0154
-         Spin            =   "frmEmpForm.frx":019E
+         DropDown        =   "frmEmpForm.frx":00F6
+         Key             =   "frmEmpForm.frx":0114
+         BackColor       =   -2147483643
+         EditMode        =   0
+         ForeColor       =   -2147483640
+         ReadOnly        =   0
+         ShowContextMenu =   1
+         MarginLeft      =   1
+         MarginRight     =   1
+         MarginTop       =   1
+         MarginBottom    =   1
+         Enabled         =   -1
+         MousePointer    =   0
+         Appearance      =   1
+         BorderStyle     =   1
+         AlignHorizontal =   0
+         AlignVertical   =   0
+         MultiLine       =   0
+         ScrollBars      =   0
+         PasswordChar    =   ""
+         AllowSpace      =   -1
+         Format          =   "A9"
+         FormatMode      =   1
+         AutoConvert     =   -1
+         ErrorBeep       =   0
+         MaxLength       =   3
+         LengthAsByte    =   0
+         Text            =   ""
+         Furigana        =   0
+         HighlightText   =   0
+         IMEMode         =   0
+         IMEStatus       =   0
+         DropWndWidth    =   0
+         DropWndHeight   =   0
+         ScrollBarMode   =   0
+         MoveOnLRKey     =   0
+         OLEDragMode     =   0
+         OLEDropMode     =   0
+      End
+      Begin TDBNumber6Ctl.TDBNumber tdbnumW4ExtraWH 
+         Height          =   375
+         Left            =   7800
+         TabIndex        =   154
+         Top             =   4920
+         Width           =   4815
+         _Version        =   65536
+         _ExtentX        =   8493
+         _ExtentY        =   661
+         Calculator      =   "frmEmpForm.frx":0158
+         Caption         =   "frmEmpForm.frx":0178
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         DropDown        =   "frmEmpForm.frx":0202
+         Keys            =   "frmEmpForm.frx":0220
+         Spin            =   "frmEmpForm.frx":026A
          AlignHorizontal =   1
          AlignVertical   =   0
          Appearance      =   1
@@ -312,8 +374,8 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   8493
          _ExtentY        =   661
-         Calculator      =   "frmEmpForm.frx":01C6
-         Caption         =   "frmEmpForm.frx":01E6
+         Calculator      =   "frmEmpForm.frx":0292
+         Caption         =   "frmEmpForm.frx":02B2
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -323,9 +385,9 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":0260
-         Keys            =   "frmEmpForm.frx":027E
-         Spin            =   "frmEmpForm.frx":02C8
+         DropDown        =   "frmEmpForm.frx":032C
+         Keys            =   "frmEmpForm.frx":034A
+         Spin            =   "frmEmpForm.frx":0394
          AlignHorizontal =   1
          AlignVertical   =   0
          Appearance      =   1
@@ -370,8 +432,8 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   8493
          _ExtentY        =   661
-         Calculator      =   "frmEmpForm.frx":02F0
-         Caption         =   "frmEmpForm.frx":0310
+         Calculator      =   "frmEmpForm.frx":03BC
+         Caption         =   "frmEmpForm.frx":03DC
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -381,9 +443,9 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":038E
-         Keys            =   "frmEmpForm.frx":03AC
-         Spin            =   "frmEmpForm.frx":03F6
+         DropDown        =   "frmEmpForm.frx":045A
+         Keys            =   "frmEmpForm.frx":0478
+         Spin            =   "frmEmpForm.frx":04C2
          AlignHorizontal =   1
          AlignVertical   =   0
          Appearance      =   1
@@ -428,8 +490,8 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   6588
          _ExtentY        =   661
-         Calculator      =   "frmEmpForm.frx":041E
-         Caption         =   "frmEmpForm.frx":043E
+         Calculator      =   "frmEmpForm.frx":04EA
+         Caption         =   "frmEmpForm.frx":050A
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -439,9 +501,9 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":04BC
-         Keys            =   "frmEmpForm.frx":04DA
-         Spin            =   "frmEmpForm.frx":0524
+         DropDown        =   "frmEmpForm.frx":0588
+         Keys            =   "frmEmpForm.frx":05A6
+         Spin            =   "frmEmpForm.frx":05F0
          AlignHorizontal =   1
          AlignVertical   =   0
          Appearance      =   1
@@ -486,8 +548,8 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   6588
          _ExtentY        =   661
-         Calculator      =   "frmEmpForm.frx":054C
-         Caption         =   "frmEmpForm.frx":056C
+         Calculator      =   "frmEmpForm.frx":0618
+         Caption         =   "frmEmpForm.frx":0638
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -497,9 +559,9 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":05DE
-         Keys            =   "frmEmpForm.frx":05FC
-         Spin            =   "frmEmpForm.frx":0646
+         DropDown        =   "frmEmpForm.frx":06AA
+         Keys            =   "frmEmpForm.frx":06C8
+         Spin            =   "frmEmpForm.frx":0712
          AlignHorizontal =   1
          AlignVertical   =   0
          Appearance      =   1
@@ -647,7 +709,7 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   10821
          _ExtentY        =   661
-         Caption         =   "frmEmpForm.frx":066E
+         Caption         =   "frmEmpForm.frx":073A
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -657,8 +719,8 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":06D2
-         Key             =   "frmEmpForm.frx":06F0
+         DropDown        =   "frmEmpForm.frx":079E
+         Key             =   "frmEmpForm.frx":07BC
          BackColor       =   -2147483643
          EditMode        =   0
          ForeColor       =   -2147483640
@@ -705,7 +767,7 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   15690
          _ExtentY        =   2143
-         Caption         =   "frmEmpForm.frx":0734
+         Caption         =   "frmEmpForm.frx":0800
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -715,8 +777,8 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":0798
-         Key             =   "frmEmpForm.frx":07B6
+         DropDown        =   "frmEmpForm.frx":0864
+         Key             =   "frmEmpForm.frx":0882
          BackColor       =   -2147483643
          EditMode        =   0
          ForeColor       =   -2147483640
@@ -771,7 +833,7 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   16960
          _ExtentY        =   661
-         Caption         =   "frmEmpForm.frx":07FA
+         Caption         =   "frmEmpForm.frx":08C6
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -781,8 +843,8 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":0860
-         Key             =   "frmEmpForm.frx":087E
+         DropDown        =   "frmEmpForm.frx":092C
+         Key             =   "frmEmpForm.frx":094A
          BackColor       =   -2147483643
          EditMode        =   0
          ForeColor       =   -2147483640
@@ -829,7 +891,7 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   19076
          _ExtentY        =   661
-         Caption         =   "frmEmpForm.frx":08C2
+         Caption         =   "frmEmpForm.frx":098E
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -839,8 +901,8 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":0932
-         Key             =   "frmEmpForm.frx":0950
+         DropDown        =   "frmEmpForm.frx":09FE
+         Key             =   "frmEmpForm.frx":0A1C
          BackColor       =   -2147483643
          EditMode        =   0
          ForeColor       =   -2147483640
@@ -999,8 +1061,8 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   4471
          _ExtentY        =   661
-         Calculator      =   "frmEmpForm.frx":0994
-         Caption         =   "frmEmpForm.frx":09B4
+         Calculator      =   "frmEmpForm.frx":0A60
+         Caption         =   "frmEmpForm.frx":0A80
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -1010,9 +1072,9 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":0A1A
-         Keys            =   "frmEmpForm.frx":0A38
-         Spin            =   "frmEmpForm.frx":0A82
+         DropDown        =   "frmEmpForm.frx":0AE6
+         Keys            =   "frmEmpForm.frx":0B04
+         Spin            =   "frmEmpForm.frx":0B4E
          AlignHorizontal =   1
          AlignVertical   =   0
          Appearance      =   1
@@ -1043,7 +1105,7 @@ Begin VB.Form frmEmpForm
          ReadOnly        =   0
          Separator       =   ","
          ShowContextMenu =   -1
-         ValueVT         =   1949630469
+         ValueVT         =   188612613
          Value           =   0
          MaxValueVT      =   7602181
          MinValueVT      =   5
@@ -1072,8 +1134,8 @@ Begin VB.Form frmEmpForm
             _Version        =   65536
             _ExtentX        =   2990
             _ExtentY        =   661
-            Calculator      =   "frmEmpForm.frx":0AAA
-            Caption         =   "frmEmpForm.frx":0ACA
+            Calculator      =   "frmEmpForm.frx":0B76
+            Caption         =   "frmEmpForm.frx":0B96
             BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
                Name            =   "Arial"
                Size            =   9.75
@@ -1083,9 +1145,9 @@ Begin VB.Form frmEmpForm
                Italic          =   0   'False
                Strikethrough   =   0   'False
             EndProperty
-            DropDown        =   "frmEmpForm.frx":0B2E
-            Keys            =   "frmEmpForm.frx":0B4C
-            Spin            =   "frmEmpForm.frx":0B96
+            DropDown        =   "frmEmpForm.frx":0BFA
+            Keys            =   "frmEmpForm.frx":0C18
+            Spin            =   "frmEmpForm.frx":0C62
             AlignHorizontal =   1
             AlignVertical   =   0
             Appearance      =   1
@@ -1116,7 +1178,7 @@ Begin VB.Form frmEmpForm
             ReadOnly        =   0
             Separator       =   ","
             ShowContextMenu =   -1
-            ValueVT         =   2088828933
+            ValueVT         =   5
             Value           =   0
             MaxValueVT      =   5
             MinValueVT      =   5
@@ -1154,8 +1216,8 @@ Begin VB.Form frmEmpForm
             _Version        =   65536
             _ExtentX        =   2143
             _ExtentY        =   661
-            Calculator      =   "frmEmpForm.frx":0BBE
-            Caption         =   "frmEmpForm.frx":0BDE
+            Calculator      =   "frmEmpForm.frx":0C8A
+            Caption         =   "frmEmpForm.frx":0CAA
             BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
                Name            =   "Arial"
                Size            =   9.75
@@ -1165,9 +1227,9 @@ Begin VB.Form frmEmpForm
                Italic          =   0   'False
                Strikethrough   =   0   'False
             EndProperty
-            DropDown        =   "frmEmpForm.frx":0C42
-            Keys            =   "frmEmpForm.frx":0C60
-            Spin            =   "frmEmpForm.frx":0CAA
+            DropDown        =   "frmEmpForm.frx":0D0E
+            Keys            =   "frmEmpForm.frx":0D2C
+            Spin            =   "frmEmpForm.frx":0D76
             AlignHorizontal =   1
             AlignVertical   =   0
             Appearance      =   1
@@ -1236,8 +1298,8 @@ Begin VB.Form frmEmpForm
             _Version        =   65536
             _ExtentX        =   2990
             _ExtentY        =   661
-            Calculator      =   "frmEmpForm.frx":0CD2
-            Caption         =   "frmEmpForm.frx":0CF2
+            Calculator      =   "frmEmpForm.frx":0D9E
+            Caption         =   "frmEmpForm.frx":0DBE
             BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
                Name            =   "Arial"
                Size            =   9.75
@@ -1247,9 +1309,9 @@ Begin VB.Form frmEmpForm
                Italic          =   0   'False
                Strikethrough   =   0   'False
             EndProperty
-            DropDown        =   "frmEmpForm.frx":0D56
-            Keys            =   "frmEmpForm.frx":0D74
-            Spin            =   "frmEmpForm.frx":0DBE
+            DropDown        =   "frmEmpForm.frx":0E22
+            Keys            =   "frmEmpForm.frx":0E40
+            Spin            =   "frmEmpForm.frx":0E8A
             AlignHorizontal =   1
             AlignVertical   =   0
             Appearance      =   1
@@ -1318,8 +1380,8 @@ Begin VB.Form frmEmpForm
             _Version        =   65536
             _ExtentX        =   2143
             _ExtentY        =   661
-            Calculator      =   "frmEmpForm.frx":0DE6
-            Caption         =   "frmEmpForm.frx":0E06
+            Calculator      =   "frmEmpForm.frx":0EB2
+            Caption         =   "frmEmpForm.frx":0ED2
             BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
                Name            =   "Arial"
                Size            =   9.75
@@ -1329,9 +1391,9 @@ Begin VB.Form frmEmpForm
                Italic          =   0   'False
                Strikethrough   =   0   'False
             EndProperty
-            DropDown        =   "frmEmpForm.frx":0E6A
-            Keys            =   "frmEmpForm.frx":0E88
-            Spin            =   "frmEmpForm.frx":0ED2
+            DropDown        =   "frmEmpForm.frx":0F36
+            Keys            =   "frmEmpForm.frx":0F54
+            Spin            =   "frmEmpForm.frx":0F9E
             AlignHorizontal =   1
             AlignVertical   =   0
             Appearance      =   1
@@ -1409,8 +1471,8 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   6165
          _ExtentY        =   661
-         Calculator      =   "frmEmpForm.frx":0EFA
-         Caption         =   "frmEmpForm.frx":0F1A
+         Calculator      =   "frmEmpForm.frx":0FC6
+         Caption         =   "frmEmpForm.frx":0FE6
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -1420,9 +1482,9 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":0F7C
-         Keys            =   "frmEmpForm.frx":0F9A
-         Spin            =   "frmEmpForm.frx":0FE4
+         DropDown        =   "frmEmpForm.frx":1048
+         Keys            =   "frmEmpForm.frx":1066
+         Spin            =   "frmEmpForm.frx":10B0
          AlignHorizontal =   1
          AlignVertical   =   0
          Appearance      =   1
@@ -1619,8 +1681,8 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   5318
          _ExtentY        =   661
-         Calculator      =   "frmEmpForm.frx":100C
-         Caption         =   "frmEmpForm.frx":102C
+         Calculator      =   "frmEmpForm.frx":10D8
+         Caption         =   "frmEmpForm.frx":10F8
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -1630,9 +1692,9 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":1096
-         Keys            =   "frmEmpForm.frx":10B4
-         Spin            =   "frmEmpForm.frx":10FE
+         DropDown        =   "frmEmpForm.frx":1162
+         Keys            =   "frmEmpForm.frx":1180
+         Spin            =   "frmEmpForm.frx":11CA
          AlignHorizontal =   1
          AlignVertical   =   0
          Appearance      =   1
@@ -1677,8 +1739,8 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   4895
          _ExtentY        =   661
-         Calculator      =   "frmEmpForm.frx":1126
-         Caption         =   "frmEmpForm.frx":1146
+         Calculator      =   "frmEmpForm.frx":11F2
+         Caption         =   "frmEmpForm.frx":1212
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -1688,9 +1750,9 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":11A8
-         Keys            =   "frmEmpForm.frx":11C6
-         Spin            =   "frmEmpForm.frx":1210
+         DropDown        =   "frmEmpForm.frx":1274
+         Keys            =   "frmEmpForm.frx":1292
+         Spin            =   "frmEmpForm.frx":12DC
          AlignHorizontal =   1
          AlignVertical   =   0
          Appearance      =   1
@@ -1871,7 +1933,7 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   8281
          _ExtentY        =   661
-         Caption         =   "frmEmpForm.frx":1238
+         Caption         =   "frmEmpForm.frx":1304
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -1881,8 +1943,8 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":12A0
-         Key             =   "frmEmpForm.frx":12BE
+         DropDown        =   "frmEmpForm.frx":136C
+         Key             =   "frmEmpForm.frx":138A
          BackColor       =   -2147483643
          EditMode        =   0
          ForeColor       =   -2147483640
@@ -2294,8 +2356,8 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   4471
          _ExtentY        =   661
-         Calculator      =   "frmEmpForm.frx":1302
-         Caption         =   "frmEmpForm.frx":1322
+         Calculator      =   "frmEmpForm.frx":13CE
+         Caption         =   "frmEmpForm.frx":13EE
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -2305,9 +2367,9 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":1392
-         Keys            =   "frmEmpForm.frx":13B0
-         Spin            =   "frmEmpForm.frx":13FA
+         DropDown        =   "frmEmpForm.frx":145E
+         Keys            =   "frmEmpForm.frx":147C
+         Spin            =   "frmEmpForm.frx":14C6
          AlignHorizontal =   1
          AlignVertical   =   0
          Appearance      =   1
@@ -2359,8 +2421,8 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   5530
          _ExtentY        =   661
-         Calendar        =   "frmEmpForm.frx":1422
-         Caption         =   "frmEmpForm.frx":1522
+         Calendar        =   "frmEmpForm.frx":14EE
+         Caption         =   "frmEmpForm.frx":15EE
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -2370,9 +2432,9 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":1596
-         Keys            =   "frmEmpForm.frx":15B4
-         Spin            =   "frmEmpForm.frx":1612
+         DropDown        =   "frmEmpForm.frx":1662
+         Keys            =   "frmEmpForm.frx":1680
+         Spin            =   "frmEmpForm.frx":16DE
          AlignHorizontal =   0
          AlignVertical   =   0
          Appearance      =   1
@@ -2501,7 +2563,7 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   21193
          _ExtentY        =   661
-         Caption         =   "frmEmpForm.frx":163A
+         Caption         =   "frmEmpForm.frx":1706
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -2511,8 +2573,8 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":16A0
-         Key             =   "frmEmpForm.frx":16BE
+         DropDown        =   "frmEmpForm.frx":176C
+         Key             =   "frmEmpForm.frx":178A
          BackColor       =   -2147483643
          EditMode        =   0
          ForeColor       =   -2147483640
@@ -2559,8 +2621,8 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   4260
          _ExtentY        =   661
-         Calculator      =   "frmEmpForm.frx":1702
-         Caption         =   "frmEmpForm.frx":1722
+         Calculator      =   "frmEmpForm.frx":17CE
+         Caption         =   "frmEmpForm.frx":17EE
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -2570,9 +2632,9 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":178C
-         Keys            =   "frmEmpForm.frx":17AA
-         Spin            =   "frmEmpForm.frx":17F4
+         DropDown        =   "frmEmpForm.frx":1858
+         Keys            =   "frmEmpForm.frx":1876
+         Spin            =   "frmEmpForm.frx":18C0
          AlignHorizontal =   1
          AlignVertical   =   0
          Appearance      =   1
@@ -2617,7 +2679,7 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   7223
          _ExtentY        =   661
-         Caption         =   "frmEmpForm.frx":181C
+         Caption         =   "frmEmpForm.frx":18E8
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -2627,8 +2689,8 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":1886
-         Key             =   "frmEmpForm.frx":18A4
+         DropDown        =   "frmEmpForm.frx":1952
+         Key             =   "frmEmpForm.frx":1970
          BackColor       =   -2147483643
          EditMode        =   0
          ForeColor       =   -2147483640
@@ -2675,7 +2737,7 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   7223
          _ExtentY        =   661
-         Caption         =   "frmEmpForm.frx":18E8
+         Caption         =   "frmEmpForm.frx":19B4
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -2685,8 +2747,8 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":1950
-         Key             =   "frmEmpForm.frx":196E
+         DropDown        =   "frmEmpForm.frx":1A1C
+         Key             =   "frmEmpForm.frx":1A3A
          BackColor       =   -2147483643
          EditMode        =   0
          ForeColor       =   -2147483640
@@ -2733,7 +2795,7 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   10610
          _ExtentY        =   661
-         Caption         =   "frmEmpForm.frx":19B2
+         Caption         =   "frmEmpForm.frx":1A7E
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -2743,8 +2805,8 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":1A18
-         Key             =   "frmEmpForm.frx":1A36
+         DropDown        =   "frmEmpForm.frx":1AE4
+         Key             =   "frmEmpForm.frx":1B02
          BackColor       =   -2147483643
          EditMode        =   0
          ForeColor       =   -2147483640
@@ -2791,7 +2853,7 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   7011
          _ExtentY        =   661
-         Caption         =   "frmEmpForm.frx":1A7A
+         Caption         =   "frmEmpForm.frx":1B46
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -2801,8 +2863,8 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":1AD8
-         Key             =   "frmEmpForm.frx":1AF6
+         DropDown        =   "frmEmpForm.frx":1BA4
+         Key             =   "frmEmpForm.frx":1BC2
          BackColor       =   -2147483643
          EditMode        =   0
          ForeColor       =   -2147483640
@@ -2849,7 +2911,7 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   1508
          _ExtentY        =   661
-         Caption         =   "frmEmpForm.frx":1B3A
+         Caption         =   "frmEmpForm.frx":1C06
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -2859,8 +2921,8 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":1B92
-         Key             =   "frmEmpForm.frx":1BB0
+         DropDown        =   "frmEmpForm.frx":1C5E
+         Key             =   "frmEmpForm.frx":1C7C
          BackColor       =   -2147483643
          EditMode        =   1
          ForeColor       =   -2147483640
@@ -2907,8 +2969,8 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   5953
          _ExtentY        =   661
-         Calculator      =   "frmEmpForm.frx":1BF4
-         Caption         =   "frmEmpForm.frx":1C14
+         Calculator      =   "frmEmpForm.frx":1CC0
+         Caption         =   "frmEmpForm.frx":1CE0
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -2918,9 +2980,9 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":1C84
-         Keys            =   "frmEmpForm.frx":1CA2
-         Spin            =   "frmEmpForm.frx":1CEC
+         DropDown        =   "frmEmpForm.frx":1D50
+         Keys            =   "frmEmpForm.frx":1D6E
+         Spin            =   "frmEmpForm.frx":1DB8
          AlignHorizontal =   1
          AlignVertical   =   0
          Appearance      =   1
@@ -2965,7 +3027,7 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   7646
          _ExtentY        =   661
-         Caption         =   "frmEmpForm.frx":1D14
+         Caption         =   "frmEmpForm.frx":1DE0
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -2975,8 +3037,8 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":1D7C
-         Key             =   "frmEmpForm.frx":1D9A
+         DropDown        =   "frmEmpForm.frx":1E48
+         Key             =   "frmEmpForm.frx":1E66
          BackColor       =   -2147483643
          EditMode        =   0
          ForeColor       =   -2147483640
@@ -3023,8 +3085,8 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   5953
          _ExtentY        =   661
-         Calculator      =   "frmEmpForm.frx":1DDE
-         Caption         =   "frmEmpForm.frx":1DFE
+         Calculator      =   "frmEmpForm.frx":1EAA
+         Caption         =   "frmEmpForm.frx":1ECA
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -3034,9 +3096,9 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":1E6E
-         Keys            =   "frmEmpForm.frx":1E8C
-         Spin            =   "frmEmpForm.frx":1ED6
+         DropDown        =   "frmEmpForm.frx":1F3A
+         Keys            =   "frmEmpForm.frx":1F58
+         Spin            =   "frmEmpForm.frx":1FA2
          AlignHorizontal =   1
          AlignVertical   =   0
          Appearance      =   1
@@ -3082,8 +3144,8 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   5741
          _ExtentY        =   661
-         Calendar        =   "frmEmpForm.frx":1EFE
-         Caption         =   "frmEmpForm.frx":2000
+         Calendar        =   "frmEmpForm.frx":1FCA
+         Caption         =   "frmEmpForm.frx":20CC
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -3093,9 +3155,9 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":206A
-         Keys            =   "frmEmpForm.frx":2088
-         Spin            =   "frmEmpForm.frx":20E6
+         DropDown        =   "frmEmpForm.frx":2136
+         Keys            =   "frmEmpForm.frx":2154
+         Spin            =   "frmEmpForm.frx":21B2
          AlignHorizontal =   0
          AlignVertical   =   0
          Appearance      =   1
@@ -3144,8 +3206,8 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   5530
          _ExtentY        =   661
-         Calendar        =   "frmEmpForm.frx":210E
-         Caption         =   "frmEmpForm.frx":220E
+         Calendar        =   "frmEmpForm.frx":21DA
+         Caption         =   "frmEmpForm.frx":22DA
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -3155,9 +3217,9 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":2282
-         Keys            =   "frmEmpForm.frx":22A0
-         Spin            =   "frmEmpForm.frx":22FE
+         DropDown        =   "frmEmpForm.frx":234E
+         Keys            =   "frmEmpForm.frx":236C
+         Spin            =   "frmEmpForm.frx":23CA
          AlignHorizontal =   0
          AlignVertical   =   0
          Appearance      =   1
@@ -3206,8 +3268,8 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   5741
          _ExtentY        =   661
-         Calendar        =   "frmEmpForm.frx":2326
-         Caption         =   "frmEmpForm.frx":2426
+         Calendar        =   "frmEmpForm.frx":23F2
+         Caption         =   "frmEmpForm.frx":24F2
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -3217,9 +3279,9 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":249C
-         Keys            =   "frmEmpForm.frx":24BA
-         Spin            =   "frmEmpForm.frx":2518
+         DropDown        =   "frmEmpForm.frx":2568
+         Keys            =   "frmEmpForm.frx":2586
+         Spin            =   "frmEmpForm.frx":25E4
          AlignHorizontal =   0
          AlignVertical   =   0
          Appearance      =   1
@@ -3268,8 +3330,8 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   5530
          _ExtentY        =   661
-         Calendar        =   "frmEmpForm.frx":2540
-         Caption         =   "frmEmpForm.frx":2640
+         Calendar        =   "frmEmpForm.frx":260C
+         Caption         =   "frmEmpForm.frx":270C
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -3279,9 +3341,9 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":26B0
-         Keys            =   "frmEmpForm.frx":26CE
-         Spin            =   "frmEmpForm.frx":272C
+         DropDown        =   "frmEmpForm.frx":277C
+         Keys            =   "frmEmpForm.frx":279A
+         Spin            =   "frmEmpForm.frx":27F8
          AlignHorizontal =   0
          AlignVertical   =   0
          Appearance      =   1
@@ -3330,8 +3392,8 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   5530
          _ExtentY        =   661
-         Calendar        =   "frmEmpForm.frx":2754
-         Caption         =   "frmEmpForm.frx":2854
+         Calendar        =   "frmEmpForm.frx":2820
+         Caption         =   "frmEmpForm.frx":2920
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -3341,9 +3403,9 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":28C6
-         Keys            =   "frmEmpForm.frx":28E4
-         Spin            =   "frmEmpForm.frx":2942
+         DropDown        =   "frmEmpForm.frx":2992
+         Keys            =   "frmEmpForm.frx":29B0
+         Spin            =   "frmEmpForm.frx":2A0E
          AlignHorizontal =   0
          AlignVertical   =   0
          Appearance      =   1
@@ -3392,8 +3454,8 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   5530
          _ExtentY        =   661
-         Calendar        =   "frmEmpForm.frx":296A
-         Caption         =   "frmEmpForm.frx":2A6A
+         Calendar        =   "frmEmpForm.frx":2A36
+         Caption         =   "frmEmpForm.frx":2B36
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -3403,9 +3465,9 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":2AE0
-         Keys            =   "frmEmpForm.frx":2AFE
-         Spin            =   "frmEmpForm.frx":2B5C
+         DropDown        =   "frmEmpForm.frx":2BAC
+         Keys            =   "frmEmpForm.frx":2BCA
+         Spin            =   "frmEmpForm.frx":2C28
          AlignHorizontal =   0
          AlignVertical   =   0
          Appearance      =   1
@@ -3454,8 +3516,8 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   5741
          _ExtentY        =   661
-         Calendar        =   "frmEmpForm.frx":2B84
-         Caption         =   "frmEmpForm.frx":2C84
+         Calendar        =   "frmEmpForm.frx":2C50
+         Caption         =   "frmEmpForm.frx":2D50
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -3465,9 +3527,9 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":2CFA
-         Keys            =   "frmEmpForm.frx":2D18
-         Spin            =   "frmEmpForm.frx":2D76
+         DropDown        =   "frmEmpForm.frx":2DC6
+         Keys            =   "frmEmpForm.frx":2DE4
+         Spin            =   "frmEmpForm.frx":2E42
          AlignHorizontal =   0
          AlignVertical   =   0
          Appearance      =   1
@@ -3516,7 +3578,7 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   5530
          _ExtentY        =   661
-         Caption         =   "frmEmpForm.frx":2D9E
+         Caption         =   "frmEmpForm.frx":2E6A
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -3526,8 +3588,8 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":2DFA
-         Key             =   "frmEmpForm.frx":2E18
+         DropDown        =   "frmEmpForm.frx":2EC6
+         Key             =   "frmEmpForm.frx":2EE4
          BackColor       =   -2147483643
          EditMode        =   0
          ForeColor       =   -2147483640
@@ -3574,7 +3636,7 @@ Begin VB.Form frmEmpForm
          _Version        =   65536
          _ExtentX        =   8281
          _ExtentY        =   661
-         Caption         =   "frmEmpForm.frx":2E5C
+         Caption         =   "frmEmpForm.frx":2F28
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "Arial"
             Size            =   9.75
@@ -3584,8 +3646,8 @@ Begin VB.Form frmEmpForm
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         DropDown        =   "frmEmpForm.frx":2EC6
-         Key             =   "frmEmpForm.frx":2EE4
+         DropDown        =   "frmEmpForm.frx":2F92
+         Key             =   "frmEmpForm.frx":2FB0
          BackColor       =   -2147483643
          EditMode        =   0
          ForeColor       =   -2147483640
@@ -3612,6 +3674,64 @@ Begin VB.Form frmEmpForm
          MaxLength       =   0
          LengthAsByte    =   0
          Text            =   "TDBText1"
+         Furigana        =   0
+         HighlightText   =   0
+         IMEMode         =   0
+         IMEStatus       =   0
+         DropWndWidth    =   0
+         DropWndHeight   =   0
+         ScrollBarMode   =   0
+         MoveOnLRKey     =   0
+         OLEDragMode     =   0
+         OLEDropMode     =   0
+      End
+      Begin TDBText6Ctl.TDBText tdbtxtBox14b2 
+         Height          =   735
+         Left            =   8160
+         TabIndex        =   156
+         Top             =   7680
+         Width           =   1095
+         _Version        =   65536
+         _ExtentX        =   1931
+         _ExtentY        =   1296
+         Caption         =   "frmEmpForm.frx":2FF4
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         DropDown        =   "frmEmpForm.frx":305E
+         Key             =   "frmEmpForm.frx":307C
+         BackColor       =   -2147483643
+         EditMode        =   0
+         ForeColor       =   -2147483640
+         ReadOnly        =   0
+         ShowContextMenu =   1
+         MarginLeft      =   1
+         MarginRight     =   1
+         MarginTop       =   1
+         MarginBottom    =   1
+         Enabled         =   -1
+         MousePointer    =   0
+         Appearance      =   1
+         BorderStyle     =   1
+         AlignHorizontal =   0
+         AlignVertical   =   0
+         MultiLine       =   0
+         ScrollBars      =   0
+         PasswordChar    =   ""
+         AllowSpace      =   -1
+         Format          =   "A9"
+         FormatMode      =   1
+         AutoConvert     =   -1
+         ErrorBeep       =   0
+         MaxLength       =   3
+         LengthAsByte    =   0
+         Text            =   ""
          Furigana        =   0
          HighlightText   =   0
          IMEMode         =   0
@@ -4074,6 +4194,8 @@ Private Sub Form_Load()
     tdbTextSet Me.txtABA
     tdbTextSet Me.txtAccount
     tdbTextSet Me.txtCheckComment
+    tdbTextSet Me.tdbtxtBox14b1
+    tdbTextSet Me.tdbtxtBox14b2
 
     ' comment
     SQLString = "SELECT * FROM Notes WHERE NoteType = " & Equate.NoteTypeEE & _
@@ -4235,6 +4357,10 @@ Private Sub Form_Load()
     Me.tdbnumW4OtherIncome = PRW4.OtherIncome
     Me.tdbnumW4Deductions = PRW4.Deductions
     Me.tdbnumW4ExtraWH = PRW4.ExtraWH
+    
+    ' Box 14b
+    Me.tdbtxtBox14b1 = PRW4.Box14b1
+    Me.tdbtxtBox14b2 = PRW4.Box14b2
     
     ' Populate state dropdown box
     PRState.GetBySQL ("SELECT * FROM PRState order by PRState.StateAbbrev")
@@ -5037,6 +5163,10 @@ Dim Hrs As New ADODB.Recordset
     PRW4.OtherIncome = Me.tdbnumW4OtherIncome
     PRW4.Deductions = Me.tdbnumW4Deductions
     PRW4.ExtraWH = Me.tdbnumW4ExtraWH
+    
+    PRW4.Box14b1 = Me.tdbtxtBox14b1
+    PRW4.Box14b2 = Me.tdbtxtBox14b2
+    
     PRW4.Save (Equate.RecPut)
     
     SkipSave = False

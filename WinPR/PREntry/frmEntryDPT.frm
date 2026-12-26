@@ -5542,6 +5542,11 @@ Dim MarSng As String
     
         SWTAGI = Round(SWTWage * PREmployee.PaysPerYear, 2) - Round(PREmployee.SWTAmount * 3000, 2)
     
+    ' 2026-06-25
+    ElseIf whState = "FL" Then
+        
+        SWTAGI = (SWTWage * PREmployee.PaysPerYear)
+    
     Else        ' default to OH otherwise
         
         SWTAGI = Round((SWTWage * PREmployee.PaysPerYear), 2) - Round((PREmployee.SWTAmount * OHAllow), 2)
@@ -5560,6 +5565,9 @@ Dim MarSng As String
             p1 = PRFWTTable.GetFWT(21, MarSng, Int(PRBatch.YearMonth / 100), PRBatch.YearMonth Mod 100, SWTAGI)
         ElseIf whState = "IL" Then
             p1 = Round(SWTAGI * 0.03, 2)
+        ' 2026-06-26
+        ElseIf whState = "FL" Then
+            p1 = 0
         Else
             p1 = PRFWTTable.GetFWT(36, "X", Int(PRBatch.YearMonth / 100), PRBatch.YearMonth Mod 100, SWTAGI)
         End If

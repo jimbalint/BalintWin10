@@ -47,7 +47,7 @@ Dim FileExt As String
        BalintFolder = "c:\Balint"
        dbPwd = ""
        ' ProgName = UCase("ITEMDETAIL")
-       ProgName = UCase("form941")
+       ProgName = UCase("W2")
        SysFile = "c:\Balint\Data\GLSystem.mdb"
        UserID = 2
        ' UserID = 15

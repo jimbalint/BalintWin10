@@ -22,6 +22,8 @@ Public DependentsOther As Byte
 Public OtherIncome As Currency
 Public Deductions As Currency
 Public ExtraWH As Currency
+Public Box14b1 As String
+Public Box14b2 As String
 
 Dim rs As New ADODB.Recordset
 
@@ -105,6 +107,8 @@ Public Function Save(ByVal booAddPut As Byte) As String
     rs!OtherIncome = nNull(OtherIncome)
     rs!Deductions = nNull(Deductions)
     rs!ExtraWH = nNull(ExtraWH)
+    rs!Box14b1 = nNull(Box14b1)
+    rs!Box14b2 = nNull(Box14b2)
     
     rs.Update
     W4ID = W4ID
@@ -122,6 +126,8 @@ Public Sub Clear()
     OtherIncome = 0
     Deductions = 0
     ExtraWH = 0
+    Box14b1 = ""
+    Box14b2 = ""
 
 End Sub
 
@@ -143,6 +149,8 @@ Public Sub AssignFields()
     OtherIncome = nNull(rs!OtherIncome)
     Deductions = nNull(rs!Deductions)
     ExtraWH = nNull(rs!ExtraWH)
+    Box14b1 = nNull(rs!Box14b1)
+    Box14b2 = nNull(rs!Box14b2)
     
 End Sub
 

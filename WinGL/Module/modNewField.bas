@@ -18,6 +18,18 @@ Dim ucmd As ADODB.Command
 
 Dim Ct1, Ct2, Recs As Long
 
+    ' 2026-12-26 W2 14b fields
+    If GLSys = False Then
+        
+        AddField "PRW4", "Box14b1", "char (3)", adoConn
+        AddField "PRW4", "Box14b2", "char (3)", adoConn
+        
+        AddField "PRW2", "Box14b1", "char (3)", adoConn
+        AddField "PRW2", "Box14b2", "char (3)", adoConn
+        AddField "PRW2", "OT_Pay", "currency", adoConn
+    
+    End If
+
     ' 2025-01-17 New 1099 fields
     If GLSys = False Then
         AddField "Payee99", "PayeeFName", "char (50)", adoConn
@@ -389,6 +401,19 @@ Dim Ct1, Ct2, Recs As Long
     
     If GLSys = True Then
         
+        ' --- 2027 ---------------------------------------------------------------
+        SQLString = "SELECT * FROM PRGlobal WHERE TypeCode = " & PREquate.GlobalTypeSSMax & " " & _
+                    "AND Year = 2027"
+        If PRGlobal.GetBySQL(SQLString) = False Then
+            PRGlobal.Clear
+            PRGlobal.TypeCode = PREquate.GlobalTypeSSMax
+            PRGlobal.Year = 2027
+            PRGlobal.Description = "SS MAX"
+            PRGlobal.Amount = 192300#
+            PRGlobal.Save (Equate.RecAdd)
+            MsgBox "SS Max for 2027 updated to: $192,300", vbInformation
+        End If
+        
         ' --- 2026 ---------------------------------------------------------------
         SQLString = "SELECT * FROM PRGlobal WHERE TypeCode = " & PREquate.GlobalTypeSSMax & " " & _
                     "AND Year = 2026"
@@ -538,18 +563,6 @@ Dim Ct1, Ct2, Recs As Long
             MsgBox "FWT Allowance for 2020 updated to: $4,300", vbInformation
         End If
         
-        SQLString = "SELECT * FROM PRGlobal WHERE TypeCode = " & PREquate.GlobalTypeSSMax & " " & _
-                    "AND Year = 2020"
-        If PRGlobal.GetBySQL(SQLString) = False Then
-            PRGlobal.Clear
-            PRGlobal.TypeCode = PREquate.GlobalTypeSSMax
-            PRGlobal.Year = 2020
-            PRGlobal.Description = "SS MAX"
-            PRGlobal.Amount = 137700#
-            PRGlobal.Save (Equate.RecAdd)
-            MsgBox "SS Max for 2020 updated to: $137,700", vbInformation
-        End If
-
         ' 2013-01-13
         ' med add pct & amt
         SQLString = " SELECT * FROM PRGlobal WHERE TypeCode = " & PREquate.GlobalTypeMEDAddPct & " " & _
@@ -580,6 +593,9 @@ Dim Ct1, Ct2, Recs As Long
 'SQLString = "delete * from PRFWTTable where W4Type <> '' and not isnull(W4Type) and TaxYear = 2022 and StateID = 0"
 'cnDes.Execute SQLString
     
+        SQLString = "SELECT * FROM PRFWTTable WHERE TaxYear = 2027 AND StateID = 0 and W4Type <> '' AND NOT ISNULL(W4Type)"
+        If PRFWTTable.GetBySQL(SQLString) = False Then FWT2027Update_W4
+        
         SQLString = "SELECT * FROM PRFWTTable WHERE TaxYear = 2026 AND StateID = 0 and W4Type <> '' AND NOT ISNULL(W4Type)"
         If PRFWTTable.GetBySQL(SQLString) = False Then FWT2026Update_W4
     
@@ -595,6 +611,9 @@ Dim Ct1, Ct2, Recs As Long
         SQLString = "SELECT * FROM PRFWTTable WHERE TaxYear = 2022 AND StateID = 0 and W4Type <> '' AND NOT ISNULL(W4Type)"
         If PRFWTTable.GetBySQL(SQLString) = False Then FWT2022Update_W4
         
+        SQLString = "SELECT * FROM PRFWTTable WHERE TaxYear = 2027 AND StateID = 0 and (W4Type = '' or ISNULL(W4Type))"
+        If PRFWTTable.GetBySQL(SQLString) = False Then FWT2027Update
+        
         SQLString = "SELECT * FROM PRFWTTable WHERE TaxYear = 2026 AND StateID = 0 and (W4Type = '' or ISNULL(W4Type))"
         If PRFWTTable.GetBySQL(SQLString) = False Then FWT2026Update
         
@@ -607,9 +626,9 @@ Dim Ct1, Ct2, Recs As Long
         SQLString = "SELECT * FROM PRFWTTable WHERE TaxYear = 2023 AND StateID = 0 and (W4Type = '' or ISNULL(W4Type))"
         If PRFWTTable.GetBySQL(SQLString) = False Then FWT2023Update
         
-        SQLString = "SELECT * FROM PRFWTTable WHERE TaxYear = 2022 AND StateID = 0 and (W4Type = '' or ISNULL(W4Type))"
-        If PRFWTTable.GetBySQL(SQLString) = False Then FWT2022Update
-        
+'        SQLString = "SELECT * FROM PRFWTTable WHERE TaxYear = 2022 AND StateID = 0 and (W4Type = '' or ISNULL(W4Type))"
+'        If PRFWTTable.GetBySQL(SQLString) = False Then FWT2022Update
+'
 '        SQLString = "SELECT * FROM PRFWTTable WHERE TaxYear = 2021 AND StateID = 0 and (W4Type = '' or ISNULL(W4Type))"
 '        If PRFWTTable.GetBySQL(SQLString) = False Then FWT2021Update
 '
@@ -676,6 +695,10 @@ Dim Ct1, Ct2, Recs As Long
         ' 2025-10-02 eff - start in 2025 Oct
         SQLString = "SELECT * FROM PRFWTTable WHERE TaxYear = 2025 AND StateID = 36 AND TaxMonth = 10"
         If PRFWTTable.GetBySQL(SQLString) = False Then SWTOH2025OctUpdate
+    
+        ' 2026-12-19 eff - start in 2026 Aug - trigger for 2027
+        SQLString = "SELECT * FROM PRFWTTable WHERE TaxYear = 2027 AND StateID = 36 AND TaxMonth = 1"
+        If PRFWTTable.GetBySQL(SQLString) = False Then SWTOH2026AugUpdate
     
     End If
 
@@ -1027,6 +1050,122 @@ Private Sub FWT2014Update()
     Next SnglMarr
 
 End Sub
+Private Sub FWT2027Update_W4()
+    
+    ' pub 15t MONTHLY tables
+    Dim msh As Integer
+    Dim twojob As Integer
+    Dim tbltype As String
+    Dim ftype
+    ftype = Array("", "M", "S", "H")
+    For msh = 1 To 3   ' 1 = Married / 2 = Single / 3 = "Head of Household"
+        For twojob = 1 To 2
+            If msh = 1 Then
+                If twojob = 1 Then
+                    ' FWT Married - 1 job
+                    FWTRange(1) = 0: FWTAmount(1) = 0: FWTPct(1) = 0
+                    FWTRange(2) = 2787: FWTAmount(2) = 0: FWTPct(2) = 10
+                    FWTRange(3) = 4900: FWTAmount(3) = 213.3: FWTPct(3) = 12
+                    FWTRange(4) = 11438: FWTAmount(4) = 997.86: FWTPct(4) = 22
+                    FWTRange(5) = 20954: FWTAmount(5) = 3091.38: FWTPct(5) = 24
+                    FWTRange(6) = 37488: FWTAmount(6) = 7059.54: FWTPct(6) = 32
+                    FWTRange(7) = 46858: FWTAmount(7) = 10059.94: FWTPct(7) = 35
+                    FWTRange(8) = 68904: FWTAmount(8) = 17774.04: FWTPct(8) = 37
+                Else
+                    ' FWT Married - 2 job
+                    FWTRange(1) = 0: FWTAmount(1) = 0: FWTPct(1) = 0
+                    FWTRange(2) = 1383: FWTAmount(2) = 0: FWTPct(2) = 10
+                    FWTRange(3) = 2450: FWTAmount(3) = 106.7: FWTPct(3) = 12
+                    FWTRange(4) = 5719: FWTAmount(4) = 498.98: FWTPct(4) = 22
+                    FWTRange(5) = 10477: FWTAmount(5) = 1545.74: FWTPct(5) = 24
+                    FWTRange(6) = 18744: FWTAmount(6) = 3529.82: FWTPct(6) = 32
+                    FWTRange(7) = 23429: FWTAmount(7) = 5029.02: FWTPct(7) = 35
+                    FWTRange(8) = 34452: FWTAmount(8) = 8887.07: FWTPct(8) = 37
+                End If
+            ElseIf msh = 2 Then
+                If twojob = 1 Then
+                    ' FWT Single - 1 job
+                    FWTRange(1) = 0: FWTAmount(1) = 0: FWTPct(1) = 0
+                    FWTRange(2) = 1383: FWTAmount(2) = 0: FWTPct(2) = 10
+                    FWTRange(3) = 2450: FWTAmount(3) = 106.7: FWTPct(3) = 12
+                    FWTRange(4) = 5719: FWTAmount(4) = 498.98: FWTPct(4) = 22
+                    FWTRange(5) = 10477: FWTAmount(5) = 1545.74: FWTPct(5) = 24
+                    FWTRange(6) = 18744: FWTAmount(6) = 3529.82: FWTPct(6) = 32
+                    FWTRange(7) = 23429: FWTAmount(7) = 5029.02: FWTPct(7) = 35
+                    FWTRange(8) = 56498: FWTAmount(8) = 16603.17: FWTPct(8) = 37
+                Else
+                    ' FWT Single - 2 job
+                    FWTRange(1) = 0: FWTAmount(1) = 0: FWTPct(1) = 0
+                    FWTRange(2) = 692: FWTAmount(2) = 0: FWTPct(2) = 10
+                    FWTRange(3) = 1225: FWTAmount(3) = 53.3: FWTPct(3) = 12
+                    FWTRange(4) = 2859: FWTAmount(4) = 249.38: FWTPct(4) = 22
+                    FWTRange(5) = 5239: FWTAmount(5) = 772.98: FWTPct(5) = 24
+                    FWTRange(6) = 9372: FWTAmount(6) = 1764.9: FWTPct(6) = 32
+                    FWTRange(7) = 11715: FWTAmount(7) = 2514.66: FWTPct(7) = 35
+                    FWTRange(8) = 28249: FWTAmount(8) = 9301.56: FWTPct(8) = 37
+                End If
+            Else
+                If twojob = 1 Then
+                    ' FWT HOH - 1 job
+                    FWTRange(1) = 0: FWTAmount(1) = 0: FWTPct(1) = 0
+                    FWTRange(2) = 2077: FWTAmount(2) = 0: FWTPct(2) = 10
+                    FWTRange(3) = 3598: FWTAmount(3) = 152.1: FWTPct(3) = 12
+                    FWTRange(4) = 7881: FWTAmount(4) = 666.06: FWTPct(4) = 22
+                    FWTRange(5) = 11169: FWTAmount(5) = 1389.42: FWTPct(5) = 24
+                    FWTRange(6) = 19435: FWTAmount(6) = 3373.26: FWTPct(6) = 32
+                    FWTRange(7) = 24123: FWTAmount(7) = 4873.42: FWTPct(7) = 35
+                    FWTRange(8) = 57190: FWTAmount(8) = 16446.87: FWTPct(8) = 37
+                Else
+                    ' FWT HOH - 2 job
+                    FWTRange(1) = 0: FWTAmount(1) = 0: FWTPct(1) = 0
+                    FWTRange(2) = 1039: FWTAmount(2) = 0: FWTPct(2) = 10
+                    FWTRange(3) = 1799: FWTAmount(3) = 76#: FWTPct(3) = 12
+                    FWTRange(4) = 3941: FWTAmount(4) = 333.04: FWTPct(4) = 22
+                    FWTRange(5) = 5584: FWTAmount(5) = 694.5: FWTPct(5) = 24
+                    FWTRange(6) = 9718: FWTAmount(6) = 1686.66: FWTPct(6) = 32
+                    FWTRange(7) = 12061: FWTAmount(7) = 2436.42: FWTPct(7) = 35
+                    FWTRange(8) = 28595: FWTAmount(8) = 8223.32: FWTPct(8) = 37
+                End If
+            End If
+            
+            tbltype = ftype(msh) & IIf(twojob = 2, "2", "")
+        
+            For Lvl = 1 To 8
+    
+                PRFWTTable.Clear
+                PRFWTTable.TaxYear = 2027
+                PRFWTTable.TaxMonth = 1
+                PRFWTTable.StateID = 0
+                PRFWTTable.W4Type = tbltype
+    
+                If Lvl = 1 Then
+                    PRFWTTable.LowAmount = 0
+                    PRFWTTable.ExcessBase = 0
+                Else
+                    PRFWTTable.LowAmount = FWTRange(Lvl) + 0.01
+                    PRFWTTable.ExcessBase = FWTRange(Lvl)
+                End If
+    
+                If Lvl = 8 Then
+                    PRFWTTable.HiAmount = 99999999.99
+                Else
+                    PRFWTTable.HiAmount = FWTRange(Lvl + 1)
+                End If
+    
+                PRFWTTable.Amount = FWTAmount(Lvl)
+                PRFWTTable.Percent = FWTPct(Lvl)
+                PRFWTTable.Save (Equate.RecAdd)
+    
+            Next Lvl
+        
+        Next twojob
+    Next msh
+
+    MsgBox "Federal tax tables ** Revised W4 ** updated for 2027!", vbOKOnly + vbInformation
+
+End Sub
+
+
 Private Sub FWT2026Update_W4()
     
     ' pub 15t MONTHLY tables
@@ -1670,6 +1809,74 @@ Private Sub FWT2023Update()
     MsgBox "Federal tax tables updated for 2023!", vbOKOnly + vbInformation
 
 End Sub
+
+Private Sub FWT2027Update()
+
+    For SnglMarr = 1 To 2     ' 1 = single / 2 = married
+
+        If SnglMarr = 1 Then
+            ' FWT SINGLE
+            FWTRange(1) = 0: FWTAmount(1) = 0: FWTPct(1) = 0
+            FWTRange(2) = 8000: FWTAmount(2) = 0: FWTPct(2) = 10
+            FWTRange(3) = 20800: FWTAmount(3) = 1280#: FWTPct(3) = 12
+            FWTRange(4) = 60025: FWTAmount(4) = 5987: FWTPct(4) = 22
+            FWTRange(5) = 117125: FWTAmount(5) = 18549: FWTPct(5) = 24
+            FWTRange(6) = 216325: FWTAmount(6) = 42357: FWTPct(6) = 32
+            FWTRange(7) = 272550: FWTAmount(7) = 60349: FWTPct(7) = 35
+            FWTRange(8) = 669375: FWTAmount(8) = 199237.75: FWTPct(8) = 37
+        Else
+            ' FWT MARRIED
+            FWTRange(1) = 0: FWTAmount(1) = 0: FWTPct(1) = 0
+            FWTRange(2) = 20300: FWTAmount(2) = 0: FWTPct(2) = 10
+            FWTRange(3) = 45900: FWTAmount(3) = 2560: FWTPct(3) = 12
+            FWTRange(4) = 124350: FWTAmount(4) = 11974: FWTPct(4) = 22
+            FWTRange(5) = 238550: FWTAmount(5) = 37098: FWTPct(5) = 24
+            FWTRange(6) = 436950: FWTAmount(6) = 84714: FWTPct(6) = 32
+            FWTRange(7) = 549400: FWTAmount(7) = 120698: FWTPct(7) = 35
+            FWTRange(8) = 813950: FWTAmount(8) = 213290.3: FWTPct(8) = 37
+        End If
+
+        For Lvl = 1 To 8
+
+            PRFWTTable.Clear
+            PRFWTTable.TaxYear = 2027
+            PRFWTTable.TaxMonth = 1
+            PRFWTTable.StateID = 0
+
+            If SnglMarr = 1 Then
+                PRFWTTable.msSingle = 1
+                PRFWTTable.msMarried = 0
+            Else
+                PRFWTTable.msSingle = 0
+                PRFWTTable.msMarried = 1
+            End If
+
+            If Lvl = 1 Then
+                PRFWTTable.LowAmount = 0
+                PRFWTTable.ExcessBase = 0
+            Else
+                PRFWTTable.LowAmount = FWTRange(Lvl) + 0.01
+                PRFWTTable.ExcessBase = FWTRange(Lvl)
+            End If
+
+            If Lvl = 8 Then
+                PRFWTTable.HiAmount = 99999999.99
+            Else
+                PRFWTTable.HiAmount = FWTRange(Lvl + 1)
+            End If
+
+            PRFWTTable.Amount = FWTAmount(Lvl)
+            PRFWTTable.Percent = FWTPct(Lvl)
+            PRFWTTable.Save (Equate.RecAdd)
+
+        Next Lvl
+
+    Next SnglMarr
+
+    MsgBox "Federal tax tables updated for 2027!", vbOKOnly + vbInformation
+
+End Sub
+
 
 Private Sub FWT2026Update()
 
@@ -2792,6 +2999,45 @@ Private Sub SWTOH2014UpdateJul1()
     MsgBox "Ohio SWT tables updated for July 2014!", vbOKOnly + vbInformation
 
 End Sub
+Private Sub SWTOH2026AugUpdate()
+    ' 2026-12-19 should be for 8/1/26 - trigger for 1/1/27
+    FWTRange(1) = 0: FWTAmount(1) = 0: FWTPct(1) = 1.6
+    FWTRange(2) = 26050.99: FWTAmount(2) = 416.8: FWTPct(2) = 2.99
+    FWTRange(3) = 100000.99: FWTAmount(3) = 2627.91: FWTPct(3) = 3.4
+
+    For Lvl = 1 To 3
+
+        PRFWTTable.Clear
+        PRFWTTable.TaxYear = 2027
+        PRFWTTable.TaxMonth = 1
+        PRFWTTable.StateID = 36
+
+        If Lvl = 1 Then
+            PRFWTTable.LowAmount = 0
+            PRFWTTable.ExcessBase = 0
+        Else
+            PRFWTTable.LowAmount = FWTRange(Lvl) + 0.01
+            PRFWTTable.ExcessBase = Int(FWTRange(Lvl))
+        End If
+
+        ' >>>>>>>>>>><<<<<<<<<<<<<<<<<<
+        If Lvl = 3 Then
+            PRFWTTable.HiAmount = 99999999.99
+        Else
+            PRFWTTable.HiAmount = FWTRange(Lvl + 1)
+        End If
+        
+        PRFWTTable.Amount = FWTAmount(Lvl)
+        PRFWTTable.Percent = FWTPct(Lvl)
+        PRFWTTable.Save (Equate.RecAdd)
+
+    Next Lvl
+
+    MsgBox "Ohio SWT tables updated for 2027 {August 2026} !", vbOKOnly + vbInformation
+
+End Sub
+
+
 Private Sub SWTOH2025OctUpdate()
 
     FWTRange(1) = 0: FWTAmount(1) = 0: FWTPct(1) = 1.775
