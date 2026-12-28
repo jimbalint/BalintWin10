@@ -3378,9 +3378,9 @@ Private Sub Box12Init(ByRef cmb As ComboBox)
 
     ' Trump codes <<<
     For I = 1 To 3
-        If I = 1 Then x = "(TP) Qual OT Comp."
-        If I = 2 Then x = "(TT) Cash Tips Reported"
-        If I = 3 Then x = "(TA) Trump Acct Contr."
+        If I = 1 Then x = "(TT) QUAL OT COMP."
+        If I = 2 Then x = "(TP) CASH TIPS REPORTED"
+        If I = 3 Then x = "(TA) TRUMP ACCT CONTR."
         SQLString = "SELECT * FROM PRGlobal WHERE TypeCode = " & PREquate.GlobalTypeW2Box12 & " and Description = '" & x & "'"
         If Not PRGlobal.GetBySQL(SQLString) Then
             PRGlobal.Clear
@@ -3577,8 +3577,48 @@ Dim W2ID As Long
         
         ' 2026-12-26 - Box 12 TP - half of overtime pay
         If PRW2.OT_Pay > 0 Then
-            PRW2.Box12A_Code = "#"
-            PRW2.Box12A_Amount = PRW2.OT_Pay / 2
+            
+' see Box_12_14_Pop PRDist.ItemID, PRDist.Amount
+'  assign Box12ID(I) properly in first open spot of 4
+'  assign to prw2 a/b/c/d accordingly
+'  run a test PR older version with various box 12 assignments - EER W2 total? -
+' if 5 - error out
+           
+            x = "(TT) QUAL OT COMP."
+            SQLString = "SELECT * FROM PRGlobal WHERE TypeCode = " & PREquate.GlobalTypeW2Box12 & " and Description = '" & x & "'"
+            If Not PRGlobal.GetBySQL(SQLString) Then
+                MsgBox "Box 12 Code Not Found: (TT) CASH TIPS REPORTED"
+                End
+            End If
+            
+            For I = 1 To 4
+                If Box12ID(I) = 0 Then
+                    Box12ID(I) = PRGlobal.GlobalID
+                    Exit For
+                End If
+                If Box12ID(I) = PRGlobal.GlobalID Then
+                    Exit For
+                End If
+            Next I
+            If I = 5 Then
+                MsgBox PREmployee.EmployeeID & vbCrLf & "Box12 more than 4 entries!!"
+                End
+            End If
+            
+            If I = 1 Then
+                PRW2.Box12A_ID = PRGlobal.GlobalID
+                PRW2.Box12A_Amount = PRW2.OT_Pay / 2
+            ElseIf I = 2 Then
+                PRW2.Box12B_ID = PRGlobal.GlobalID
+                PRW2.Box12B_Amount = PRW2.OT_Pay / 2
+            ElseIf I = 3 Then
+                PRW2.Box12C_ID = PRGlobal.GlobalID
+                PRW2.Box12C_Amount = PRW2.OT_Pay / 2
+            Else
+                PRW2.Box12D_ID = PRGlobal.GlobalID
+                PRW2.Box12D_Amount = PRW2.OT_Pay / 2
+            End If
+
         End If
         
         SQLString = "SELECT * FROM PRDist WHERE EmployeeID = " & PREmployee.EmployeeID & " " & _
