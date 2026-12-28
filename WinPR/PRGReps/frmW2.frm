@@ -3476,8 +3476,9 @@ Dim W2ID As Long
     Do
     
         If PRW4.GetByEmployeeID(PREmployee.EmployeeID) = False Then
-            MsgBox "PRW4 record not found!" & vbCrLf & PREmployee.EmployeeID, vbExclamation
-            GoBack
+            PRW4.Clear
+            PRW4.EmployeeID = PREmployee.EmployeeID
+            PRW4.Save (Equate.RecAdd)
         End If
         
         ct = ct + 1
@@ -3575,19 +3576,13 @@ Dim W2ID As Long
         ' - above code commented out for ET???? idk
         If PREmployee.x1099Employee <> 0 Then GoTo NextEmployee
         
-        ' 2026-12-26 - Box 12 TP - half of overtime pay
+        ' 2026-12-26 - Box 12 TT - third of overtime pay - max amt 12500
         If PRW2.OT_Pay > 0 Then
             
-' see Box_12_14_Pop PRDist.ItemID, PRDist.Amount
-'  assign Box12ID(I) properly in first open spot of 4
-'  assign to prw2 a/b/c/d accordingly
-'  run a test PR older version with various box 12 assignments - EER W2 total? -
-' if 5 - error out
-           
             x = "(TT) QUAL OT COMP."
             SQLString = "SELECT * FROM PRGlobal WHERE TypeCode = " & PREquate.GlobalTypeW2Box12 & " and Description = '" & x & "'"
             If Not PRGlobal.GetBySQL(SQLString) Then
-                MsgBox "Box 12 Code Not Found: (TT) CASH TIPS REPORTED"
+                MsgBox "Box 12 Code Not Found: (TT) QUAL OT COMP."
                 End
             End If
             
@@ -3605,18 +3600,21 @@ Dim W2ID As Long
                 End
             End If
             
+            Dim OTAmount As Currency
+            OTAmount = Round(PRW2.OT_Pay / 3, 2)
+            If OTAmount > 12500 Then OTAmount = 12500
             If I = 1 Then
                 PRW2.Box12A_ID = PRGlobal.GlobalID
-                PRW2.Box12A_Amount = PRW2.OT_Pay / 2
+                PRW2.Box12A_Amount = OTAmount
             ElseIf I = 2 Then
                 PRW2.Box12B_ID = PRGlobal.GlobalID
-                PRW2.Box12B_Amount = PRW2.OT_Pay / 2
+                PRW2.Box12B_Amount = OTAmount
             ElseIf I = 3 Then
                 PRW2.Box12C_ID = PRGlobal.GlobalID
-                PRW2.Box12C_Amount = PRW2.OT_Pay / 2
+                PRW2.Box12C_Amount = OTAmount
             Else
                 PRW2.Box12D_ID = PRGlobal.GlobalID
-                PRW2.Box12D_Amount = PRW2.OT_Pay / 2
+                PRW2.Box12D_Amount = OTAmount
             End If
 
         End If
@@ -3771,6 +3769,46 @@ Dim W2ID As Long
 
         PRW2.Box14b1 = PRW4.Box14b1
         PRW2.Box14b2 = PRW4.Box14b2
+
+        ' 2026-12-26 - Box 12 TP - tips
+        If PRW2.Box7_SSTips > 0 Then
+
+            x = "(TP) CASH TIPS REPORTED"
+            SQLString = "SELECT * FROM PRGlobal WHERE TypeCode = " & PREquate.GlobalTypeW2Box12 & " and Description = '" & x & "'"
+            If Not PRGlobal.GetBySQL(SQLString) Then
+                MsgBox "Box 12 Code Not Found: (TP) CASH TIPS REPORTED"
+                End
+            End If
+            
+            For I = 1 To 4
+                If Box12ID(I) = 0 Then
+                    Box12ID(I) = PRGlobal.GlobalID
+                    Exit For
+                End If
+                If Box12ID(I) = PRGlobal.GlobalID Then
+                    Exit For
+                End If
+            Next I
+            If I = 5 Then
+                MsgBox PREmployee.EmployeeID & vbCrLf & "Box12 more than 4 entries!!"
+                End
+            End If
+            
+            If I = 1 Then
+                PRW2.Box12A_ID = PRGlobal.GlobalID
+                PRW2.Box12A_Amount = PRW2.Box7_SSTips
+            ElseIf I = 2 Then
+                PRW2.Box12B_ID = PRGlobal.GlobalID
+                PRW2.Box12B_Amount = PRW2.Box7_SSTips
+            ElseIf I = 3 Then
+                PRW2.Box12C_ID = PRGlobal.GlobalID
+                PRW2.Box12C_Amount = PRW2.Box7_SSTips
+            Else
+                PRW2.Box12D_ID = PRGlobal.GlobalID
+                PRW2.Box12D_Amount = PRW2.Box7_SSTips
+            End If
+
+        End If
 
         PRW2.Save (Equate.RecAdd)
 
