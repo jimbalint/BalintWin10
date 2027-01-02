@@ -70,7 +70,7 @@ Public Sub PrintForm99(ByVal FormType As String, ByVal TaxYear As Long, ByVal Te
         If I = 2 Then X = Trim(GLCompany.Address1)
         If I = 3 Then X = Trim(GLCompany.Address2)
         If I = 4 Then X = Trim(GLCompany.Address3)
-        If I = 5 Then X = Trim(GLCompany.CSZ)
+        If I = 5 Then X = Trim(GLCompany.csz)
         If X <> "" And X <> "0" Then
             J = J + 1
             PayerDemo(J) = X
@@ -141,6 +141,10 @@ Public Sub PrintFormDetail(ByVal PayeeID As Long, _
     
 Dim TestString, TestAmt As String
 Dim Form1096 As Boolean
+Dim PayeeCity As String
+Dim PayeeState As String
+Dim PayeeZip As String
+Dim boo As Boolean
 
     If FormType = "1096" Then
         Form1096 = True
@@ -185,6 +189,9 @@ Dim Form1096 As Boolean
             End If
         Else
             X = "~"
+            
+            boo = ParseCityStateZip(Payee99.csz, PayeeCity, PayeeState, PayeeZip)
+            
             Select Case Field99.BoxName
                 Case "TaxYear"
                     ' 2023-12-30 4 digit year
@@ -203,6 +210,16 @@ Dim Form1096 As Boolean
                     X = PayerDemo(4)
                 Case "Payer5"
                     X = PayerDemo(5)
+                Case "PayerCity"
+                    X = GLCompany.City
+                Case "PayerState"
+                    X = GLCompany.State
+                Case "PayerZip"
+                    X = GLCompany.ZipCode
+                Case "US1"
+                    X = "US"
+                Case "US2"
+                    X = "US"
                 Case "PayerFederalID"
                     X = GLCompany.FederalID
                 Case "PayeeName"
@@ -210,7 +227,13 @@ Dim Form1096 As Boolean
                 Case "PayeeAddress"
                     X = Payee99.Address
                 Case "PayeeCSZ"
-                    X = Payee99.CSZ
+                    X = Payee99.csz
+                Case "PayeeCity"
+                    X = PayeeCity
+                Case "PayeeState"
+                    X = PayeeState
+                Case "PayeeZip"
+                    X = PayeeZip
                 Case "PayeeAccountNumber"
                     X = Payee99.AccountNumber
                 Case "PayeeFederalID"

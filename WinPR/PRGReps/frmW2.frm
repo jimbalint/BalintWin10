@@ -3546,15 +3546,19 @@ Dim W2ID As Long
             ' prw2.Box10_DCBen
             ' prw2.Box11_NQPlans
                        
-            rsState.Find "StateID = " & PRHist.StateID, 0, adSearchForward, 1
-            If rsState.EOF Then
-                rsState.AddNew
-                rsState!StateID = PRHist.StateID
+            If Not PRState.GetByID(PRHist.StateID) Then
+            End If
+            If PRState.StateAbbrev <> "xx" Then
+                rsState.Find "StateID = " & PRHist.StateID, 0, adSearchForward, 1
+                If rsState.EOF Then
+                    rsState.AddNew
+                    rsState!StateID = PRHist.StateID
+                    rsState.Update
+                End If
+                rsState!StateWage = rsState!StateWage + PRHist.SWTWage
+                rsState!StateTax = rsState!StateTax + PRHist.SWTTax
                 rsState.Update
             End If
-            rsState!StateWage = rsState!StateWage + PRHist.SWTWage
-            rsState!StateTax = rsState!StateTax + PRHist.SWTTax
-            rsState.Update
                        
             CityWages = CityWages + PRHist.CWTWage
                        
@@ -3653,18 +3657,22 @@ Dim W2ID As Long
                 End If
                 
                 ' update the state and city temp tables
-                If PRDist.CityID <> 0 Then
-                    rsCity.Find "CityID = " & PRDist.CityID, 0, adSearchForward, 1
-                    If rsCity.EOF Then
-                        rsCity.AddNew
-                        rsCity!CityID = PRDist.CityID
-                        rsCity!Courtesy = 0
+                If Not PRState.GetByID(PRDist.StateID) Then
+                End If
+                If PRState.StateAbbrev <> "xx" Then
+                    If PRDist.CityID <> 0 Then
+                        rsCity.Find "CityID = " & PRDist.CityID, 0, adSearchForward, 1
+                        If rsCity.EOF Then
+                            rsCity.AddNew
+                            rsCity!CityID = PRDist.CityID
+                            rsCity!Courtesy = 0
+                            rsCity.Update
+                        End If
+                        rsCity!CityWage = rsCity!CityWage + PRDist.CityWage
+                        rsCity!CityTax = rsCity!CityTax + PRDist.CityTax
+                        rsCity!SDTax = 0
                         rsCity.Update
                     End If
-                    rsCity!CityWage = rsCity!CityWage + PRDist.CityWage
-                    rsCity!CityTax = rsCity!CityTax + PRDist.CityTax
-                    rsCity!SDTax = 0
-                    rsCity.Update
                 End If
                 
                 ' courtesy WH

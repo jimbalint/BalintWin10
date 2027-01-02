@@ -235,7 +235,9 @@ End Sub
 
 Public Sub Print1099MISC(ByVal jTaxYear As String)
 
+    ' 1099-NEC
     ' 2022-01-19 - 3 forms per page
+    ' 2027-01-02 - 2 forms per page
 
     Dim fmtNm As String
     fmtNm = "a40"
@@ -294,7 +296,7 @@ Public Sub Print1099MISC(ByVal jTaxYear As String)
     xPos = 1000
     PosPrint xPos, yPos, PayeeAddr3
     
-    If FormCount = 3 Then
+    If FormCount = 2 Then
         Prvw.vsp.NewPage
         FormCount = 0
     End If

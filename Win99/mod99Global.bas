@@ -1881,7 +1881,7 @@ Dim ASCIIChannel As Integer
             Payee99.PayeeName = fld(3)
             Payee99.Address = fld(4)
             ' fld(5) = addr2
-            Payee99.CSZ = fld(6)
+            Payee99.csz = fld(6)
             Payee99.FederalID = fld(7)
             Payee99.Comment = fld(8)
             Payee99.AccountNumber = fld(9)
@@ -2108,4 +2108,43 @@ MsgBox rs99.RecordCount
     MsgBox "NEW form created from " & cFormTypeFrom & " " & cTaxYear & " => " & cFormTypeTo
 
 End Sub
+
+
+' Parses "City, ST 12345" or "City, ST 12345-6789".
+' Returns True on success. On failure, returns False, puts the
+' entire input in sCity and leaves sState and sZip blank.
+Public Function ParseCityStateZip(ByVal sInput As String, _
+                                  ByRef sCity As String, _
+                                  ByRef sState As String, _
+                                  ByRef sZip As String) As Boolean
+    Dim lComma As Long
+    Dim sTempCity As String
+    Dim sRest As String
+    Dim sTempZip As String
+
+    ' Default to the failure result
+    sCity = sInput
+    sState = ""
+    sZip = ""
+    ParseCityStateZip = False
+
+    ' Use the last comma
+    lComma = InStrRev(sInput, ",")
+    If lComma = 0 Then Exit Function
+
+    sTempCity = Trim$(Left$(sInput, lComma - 1))
+    sRest = Trim$(Mid$(sInput, lComma + 1))
+    If Len(sTempCity) = 0 Then Exit Function
+
+    ' Two letters followed by a space
+    If Not sRest Like "[A-Za-z][A-Za-z] *" Then Exit Function
+
+    sTempZip = Trim$(Mid$(sRest, 4))
+    If Not (sTempZip Like "#####" Or sTempZip Like "#####-####") Then Exit Function
+
+    sCity = sTempCity
+    sState = UCase$(Left$(sRest, 2))
+    sZip = sTempZip
+    ParseCityStateZip = True
+End Function
 

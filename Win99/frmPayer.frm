@@ -1444,7 +1444,13 @@ Private Sub cmdLoadTotals_Click()
                 If InStr(1, LCase(Field99.FieldTitle), "tax withheld", vbTextCompare) Then
                     Tax = Tax + Amt
                 Else
-                    TotAmt = TotAmt + Amt
+                    ' 2027-01-02 NEC Box 1a & 3
+                    If Field99.FormType = "NEC" Then
+                        If Field99.FieldTitle = "Nonemployee compensation" Or InStr(1, LCase(Field99.FieldTitle), "golden", vbTextCompare) Then
+                            TotAmt = TotAmt + Amt
+                        End If
+                    Else
+                    End If
                 End If
             End If
                 

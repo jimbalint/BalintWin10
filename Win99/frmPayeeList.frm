@@ -320,6 +320,11 @@ Private Sub cmdNewYear_Click()
         Create2023Forms ("1096")
     End If
 
+    If txyr = "2026" Then
+        Create2026Forms ("NEC")
+        Create2026Forms ("MISC")
+    End If
+
 End Sub
 
 Private Sub Form_Load()

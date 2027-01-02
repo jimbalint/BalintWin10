@@ -145,6 +145,198 @@ Public Sub ClearFormRecs(ByVal FormType As String, ByVal TaxYear As Long)
     cn99.Execute SQLString
 
 End Sub
+Public Sub Create2026Forms(ByVal jFormType As String)
+
+Dim TaxYear As Long
+Dim HorzPosn1, HorzPosn2, HorzPosn3, Tab1, Tab2 As Integer
+Dim VertSpacing, VertPosn As Integer
+Dim FormID As Long
+Dim FormType As String
+Dim vp As Integer
+Dim hp As Integer
+
+    TaxYear = 2026
+
+    Form99.OpenRS
+    Form99.Clear
+
+    If jFormType = "All" Or jFormType = "NEC" Then
+    
+        ClearFormRecs "NEC", TaxYear
+        
+        Form99.FormType = "NEC"
+        Form99.TaxYear = TaxYear
+        Form99.FormsPerPg = 2
+        Form99.FormVert1 = 1000
+        Form99.FormVert2 = 8900
+        Form99.Save (Equate.RecAdd)
+        FormID = Form99.FormID
+        
+        ' FormID, BoxName, FieldTitle, FieldFormat, HorzPosn, VertPosn, QuickEntry
+        Tab1 = 650          ' demographic fields from left margin
+        Tab2 = 3470
+        HorzPosn1 = 5590
+        HorzPosn2 = 7300
+        VertSpacing = 240
+        VertPosn = 40
+        FieldOrderNum = 0
+        FormType = "NEC"
+        
+        Field99Add TaxYear, FormType, "Payer1", "Payer1", Equate.fmtString, Tab1, VertPosn, 0
+        
+        VertPosn = VertPosn + VertSpacing * 2
+        Field99Add TaxYear, FormType, "Payer2", "Payer2", Equate.fmtString, Tab1, VertPosn, 0
+        Field99Add TaxYear, FormType, "Payer3", "Payer3", Equate.fmtString, Tab2, VertPosn, 0
+        
+        vp = VertPosn + VertSpacing
+        Field99Add TaxYear, FormType, "TaxYear", "TaxYear", Equate.fmtString, 7280, vp, 0
+        
+        VertPosn = VertPosn + VertSpacing * 2
+        Field99Add TaxYear, FormType, "PayerCity", "PayerCity", Equate.fmtString, Tab1, VertPosn, 0
+        Field99Add TaxYear, FormType, "PayerPhone", "PayerPhone", Equate.fmtString, Tab2, VertPosn, 0
+        
+        VertPosn = VertPosn + VertSpacing * 2
+        Field99Add TaxYear, FormType, "PayerState", "PayerState", Equate.fmtString, Tab1, VertPosn, 0
+        Field99Add TaxYear, FormType, "US1", "US1", Equate.fmtString, Tab1 + 2300, VertPosn, 0
+        Field99Add TaxYear, FormType, "PayerZip", "PayerZip", Equate.fmtString, Tab2, VertPosn, 0
+        Field99Add TaxYear, FormType, "1a", "Nonemployee compensation", Equate.fmtAmount, HorzPosn2, VertPosn, 1
+        
+        VertPosn = VertPosn + VertSpacing * 3
+        Field99Add TaxYear, FormType, "PayerFederalID", "PayerFederalID", Equate.fmtString, Tab1, VertPosn, 0
+        Field99Add TaxYear, FormType, "PayeeFederalID", "PayeeFederalID", Equate.fmtString, Tab1 + 2500, VertPosn, 0
+        Field99Add TaxYear, FormType, "1b", "Cash Tips", Equate.fmtAmount, HorzPosn2 - 1700, VertPosn, 2
+        Field99Add TaxYear, FormType, "1c1", "TTOC-1", Equate.fmtString, HorzPosn2 + 200, VertPosn, 3
+        Field99Add TaxYear, FormType, "1c2", "TTOC-2", Equate.fmtString, HorzPosn2 + 1200, VertPosn, 4
+        
+        VertPosn = VertPosn + VertSpacing * 3
+        Field99Add TaxYear, FormType, "PayeeName", "PayeeName", Equate.fmtString, Tab1, VertPosn, 0
+        Field99Add TaxYear, FormType, "1d", "OT Comp.", Equate.fmtAmount, HorzPosn2, VertPosn, 5
+        
+        VertPosn = VertPosn + VertSpacing * 2
+        Field99Add TaxYear, FormType, "PayeeAddress", "PayeeAddress", Equate.fmtString, Tab1, VertPosn, 0
+        Field99Add TaxYear, FormType, "2", "DirectSales5000", Equate.fmtString, 8600, VertPosn, 6
+        
+        VertPosn = VertPosn + VertSpacing * 2
+        Field99Add TaxYear, FormType, "PayeeCity", "PayeeCity", Equate.fmtString, Tab1, VertPosn, 0
+        
+        VertPosn = VertPosn + VertSpacing * 2
+        Field99Add TaxYear, FormType, "PayeeState", "PayeeState", Equate.fmtString, Tab1, VertPosn, 0
+        Field99Add TaxYear, FormType, "US2", "US2", Equate.fmtString, Tab1 + 2300, VertPosn, 0
+        Field99Add TaxYear, FormType, "PayeeZip", "PayeeZip", Equate.fmtString, Tab2, VertPosn, 0
+        Field99Add TaxYear, FormType, "3", "Excess Golden", Equate.fmtAmount, HorzPosn2, VertPosn, 7
+        
+        VertPosn = VertPosn + VertSpacing * 3
+        Field99Add TaxYear, FormType, "4", "Federal income tax withheld", Equate.fmtAmount, HorzPosn2, VertPosn, 8
+        
+        VertPosn = VertPosn + VertSpacing * 2
+        Field99Add TaxYear, FormType, "5a", "State tax withheld", Equate.fmtAmount, HorzPosn1 - 100, VertPosn, 9
+        Field99Add TaxYear, FormType, "6a", "State/Payers state no.", Equate.fmtString, HorzPosn2, VertPosn, 10
+        Field99Add TaxYear, FormType, "7a", "State tax withheld", Equate.fmtAmount, HorzPosn2 + 2100, VertPosn, 11
+        
+        VertPosn = VertPosn + VertSpacing * 1
+        Field99Add TaxYear, FormType, "PayeeAccountNumber", "PayeeAccountNumber", Equate.fmtString, Tab1, VertPosn, 0
+        Field99Add TaxYear, FormType, "5b", "State tax withheld", Equate.fmtAmount, HorzPosn1 - 100, VertPosn, 12
+        Field99Add TaxYear, FormType, "6b", "State/Payers state no.", Equate.fmtString, HorzPosn2, VertPosn, 13
+        Field99Add TaxYear, FormType, "7b", "State tax withheld", Equate.fmtAmount, HorzPosn2 + 2100, VertPosn, 14
+    
+    End If
+
+    ' ================================================================================================
+    ' MISC
+    If jFormType = "All" Or jFormType = "MISC" Then
+    
+        ClearFormRecs "MISC", TaxYear
+        
+        Form99.FormType = "MISC"
+        Form99.TaxYear = TaxYear
+        Form99.FormsPerPg = 2
+        Form99.FormVert1 = 1000
+        Form99.FormVert2 = 8900
+        Form99.Save (Equate.RecAdd)
+        FormID = Form99.FormID
+        
+        ' FormID, BoxName, FieldTitle, FieldFormat, HorzPosn, VertPosn, QuickEntry
+        Tab1 = 650          ' demographic fields from left margin
+        Tab2 = 3470
+        HorzPosn1 = 5590
+        HorzPosn2 = 7460
+        VertSpacing = 240
+        VertPosn = 40
+        FieldOrderNum = 0
+        FormType = "MISC"
+        
+        Field99Add TaxYear, FormType, "Payer1", "Payer1", Equate.fmtString, Tab1, VertPosn, 0
+        Field99Add TaxYear, FormType, "1", "Rents", Equate.fmtAmount, HorzPosn1, VertPosn, 1
+        
+        VertPosn = VertPosn + VertSpacing * 2
+        Field99Add TaxYear, FormType, "Payer2", "Payer2", Equate.fmtString, Tab1, VertPosn, 0
+        Field99Add TaxYear, FormType, "Payer3", "Payer3", Equate.fmtString, Tab2, VertPosn, 0
+        
+        VertPosn = VertPosn + VertSpacing
+        Field99Add TaxYear, FormType, "2", "Royalties", Equate.fmtAmount, HorzPosn1, VertPosn, 2
+        Field99Add TaxYear, FormType, "TaxYear", "TaxYear", Equate.fmtString, 7460, VertPosn, 0
+        
+        VertPosn = VertPosn + VertSpacing
+        Field99Add TaxYear, FormType, "PayerCity", "PayerCity", Equate.fmtString, Tab1, VertPosn, 0
+        Field99Add TaxYear, FormType, "PayerPhone", "PayerPhone", Equate.fmtString, Tab2, VertPosn, 0
+        
+        VertPosn = VertPosn + VertSpacing * 2
+        Field99Add TaxYear, FormType, "PayerState", "PayerState", Equate.fmtString, Tab1, VertPosn, 0
+        Field99Add TaxYear, FormType, "US1", "US1", Equate.fmtString, Tab1 + 2300, VertPosn, 0
+        Field99Add TaxYear, FormType, "PayerZip", "PayerZip", Equate.fmtString, Tab2, VertPosn, 0
+        Field99Add TaxYear, FormType, "3", "Other Income", Equate.fmtAmount, HorzPosn1, VertPosn, 3
+        Field99Add TaxYear, FormType, "4", "Federal income tax withheld", Equate.fmtAmount, HorzPosn2, VertPosn, 4
+        
+        VertPosn = VertPosn + VertSpacing * 3
+        Field99Add TaxYear, FormType, "PayerFederalID", "PayerFederalID", Equate.fmtString, Tab1, VertPosn, 0
+        Field99Add TaxYear, FormType, "PayeeFederalID", "PayeeFederalID", Equate.fmtString, Tab1 + 2500, VertPosn, 0
+        Field99Add TaxYear, FormType, "5", "Fishing boat proceeds", Equate.fmtAmount, HorzPosn1, VertPosn, 5
+        Field99Add TaxYear, FormType, "6", "Medical and health care payments", Equate.fmtAmount, HorzPosn2, VertPosn, 6
+        
+        VertPosn = VertPosn + VertSpacing * 3
+        Field99Add TaxYear, FormType, "PayeeName", "PayeeName", Equate.fmtString, Tab1, VertPosn, 0
+        Field99Add TaxYear, FormType, "7", "Payer made direct sales", Equate.fmtString, HorzPosn1 + 1380, VertPosn, 7
+        Field99Add TaxYear, FormType, "8", "Sub pmts in lieu of div or int", Equate.fmtAmount, HorzPosn2, VertPosn, 8
+        
+        VertPosn = VertPosn + VertSpacing * 2
+        Field99Add TaxYear, FormType, "PayeeAddress", "PayeeAddress", Equate.fmtString, Tab1, VertPosn, 0
+        Field99Add TaxYear, FormType, "9", "Corp insurance proceeds", Equate.fmtAmount, HorzPosn1, VertPosn, 9
+        Field99Add TaxYear, FormType, "10", "Gross proceeds to attny", Equate.fmtAmount, HorzPosn2, VertPosn, 10
+        
+        VertPosn = VertPosn + VertSpacing * 2
+        Field99Add TaxYear, FormType, "PayeeCity", "PayeeCity", Equate.fmtString, Tab1, VertPosn, 0
+        Field99Add TaxYear, FormType, "11", "Fish purch resale", Equate.fmtAmount, HorzPosn1, VertPosn, 9
+        Field99Add TaxYear, FormType, "12", "Section 409A deferrals", Equate.fmtAmount, HorzPosn2, VertPosn, 11
+        
+        VertPosn = VertPosn + VertSpacing * 2
+        Field99Add TaxYear, FormType, "PayeeState", "PayeeState", Equate.fmtString, Tab1, VertPosn, 0
+        Field99Add TaxYear, FormType, "US2", "US2", Equate.fmtString, Tab1 + 2300, VertPosn, 0
+        Field99Add TaxYear, FormType, "PayeeZip", "PayeeZip", Equate.fmtString, Tab2, VertPosn, 0
+        Field99Add TaxYear, FormType, "13a", "Cash Tips", Equate.fmtAmount, HorzPosn1, VertPosn, 11
+        Field99Add TaxYear, FormType, "13b1", "TTOC-1", Equate.fmtString, HorzPosn1 + 1780, VertPosn, 12
+        Field99Add TaxYear, FormType, "13b2", "TTOC-2", Equate.fmtString, HorzPosn1 + 2650, VertPosn, 13
+        
+        VertPosn = VertPosn + VertSpacing * 3
+        Field99Add TaxYear, FormType, "14", "Overtime compensation", Equate.fmtAmount, HorzPosn2, VertPosn, 14
+        Field99Add TaxYear, FormType, "15", "Nonqualified deferred compensation", Equate.fmtAmount, HorzPosn2, VertPosn, 15
+        
+        VertPosn = VertPosn + VertSpacing * 2
+        Field99Add TaxYear, FormType, "15a", "State tax withheld", Equate.fmtAmount, HorzPosn1, VertPosn, 16
+        Field99Add TaxYear, FormType, "16a", "State/Payers state no.", Equate.fmtString, HorzPosn2, VertPosn, 17
+        Field99Add TaxYear, FormType, "17a", "State tax withheld", Equate.fmtAmount, HorzPosn2 + 2100, VertPosn, 18
+        
+        VertPosn = VertPosn + VertSpacing * 1
+        Field99Add TaxYear, FormType, "PayeeAccountNumber", "PayeeAccountNumber", Equate.fmtString, Tab1, VertPosn, 0
+        Field99Add TaxYear, FormType, "15b", "State tax withheld", Equate.fmtAmount, HorzPosn1, VertPosn, 19
+        Field99Add TaxYear, FormType, "16b", "State/Payers state no.", Equate.fmtString, HorzPosn2, VertPosn, 20
+        Field99Add TaxYear, FormType, "17b", "State tax withheld", Equate.fmtAmount, HorzPosn2 + 2100, VertPosn, 21
+    
+    End If
+    
+    
+End Sub
+
+
 Public Sub Create2023Forms(ByVal jFormType As String)
 
 Dim TaxYear As Long

@@ -128,6 +128,7 @@ Begin VB.Form frm1099
    End
    Begin VB.CommandButton cmdPrint 
       Caption         =   "&PRINT"
+      Enabled         =   0   'False
       Height          =   615
       Left            =   3240
       TabIndex        =   12
@@ -594,7 +595,7 @@ Private Sub cmdExport_Click()
                     rs99d!TaxYear = Me.cmbTaxYear.text
                     rs99d!FormType = "NEC"
                 End If
-                rs99d!BoxName = "1"
+                rs99d!BoxName = "1a"
                 rs99d!FieldValue = !Amount
                 rs99d.Update
                 
